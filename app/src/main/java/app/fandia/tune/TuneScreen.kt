@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.Settings
+import android.util.Log
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -100,7 +101,11 @@ fun TuneScreen() {
         // Collecting only while STARTED and while this screen is composed: the mic is released otherwise.
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             try {
-                Tuner.readings().collect { pitch = it }
+                Tuner.readings().collect {
+                    pitch = it
+                    // shortcut: pitch numbers only (no audio) go to logcat so Claude can read them over adb when the user asks; drop before a store release
+                    if (it != null) Log.d("FandiaTuner", "string ${selected + 1} ${"%.1f".format(java.util.Locale.ROOT, it.hz)} Hz")
+                }
             } finally {
                 pitch = null
             }
