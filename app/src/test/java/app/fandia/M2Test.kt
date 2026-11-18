@@ -21,6 +21,15 @@ class M2Test {
     private fun cents(hz: Double, expected: Double) = 1200 * log2(hz / expected)
 
     @Test
+    fun tunerTunings() {
+        for (t in Instrument.tunings) {
+            assertEquals(3, t.midis.size)
+            assertTrue(t.midis.all { it in 53..64 })
+        }
+        assertEquals(0.0, offsetCents(196.0, Instrument.tunings[1].midis[2]), 0.5)
+    }
+
+    @Test
     fun sines() {
         for (f in doubleArrayOf(220.0, 329.63, 440.0, 554.37, 659.26, 1318.5)) {
             val x = FloatArray(4096) { (0.5 * sin(2 * PI * f * it / rate)).toFloat() }

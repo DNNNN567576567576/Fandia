@@ -1,6 +1,7 @@
 package app.fandia.tune
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -90,6 +91,9 @@ fun TuneScreen() {
     var pitch by remember { mutableStateOf<Pitch?>(null) }
     // The player always picks the string: guessing it from pitch fails on an untuned instrument.
     var selected by remember { mutableStateOf(0) }
+    val prefs = remember { context.getSharedPreferences("fandia", Context.MODE_PRIVATE) }
+    var tuningIdx by remember { mutableStateOf(prefs.getInt("tuning", 0).coerceIn(Instrument.tunings.indices)) }
+    val midis = Instrument.tunings[tuningIdx].midis
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
         granted = it
         denied = !it
@@ -104,7 +108,7 @@ fun TuneScreen() {
                 Tuner.readings().collect {
                     pitch = it
                     // shortcut: pitch numbers only (no audio) go to logcat so Claude can read them over adb when the user asks; drop before a store release
-                    if (it != null) Log.d("FandiaTuner", "string ${selected + 1} ${"%.1f".format(java.util.Locale.ROOT, it.hz)} Hz")
+                    if (it != null) Log.d("FandiaTuner", "tuning $tuningIdx string ${selected + 1} ${"%.1f".format(java.util.Locale.ROOT, it.hz)} Hz")
                 }
             } finally {
                 pitch = null
@@ -114,8 +118,16 @@ fun TuneScreen() {
 
     Column(Modifier.fillMaxSize().padding(20.dp)) {
         Text(stringResource(R.string.tab_tune), style = MaterialTheme.typography.displayLarge)
+        Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Instrument.tunings.forEachIndexed { i, t ->
+                TuningChip(stringResource(t.label), i == tuningIdx, Modifier.weight(1f)) {
+                    tuningIdx = i
+                    prefs.edit().putInt("tuning", i).apply()
+                }
+            }
+        }
         if (granted) {
-            Reading(pitch, pitch?.let { offsetCents(it.hz, Instrument.tuning[selected]) })
+            Reading(pitch, pitch?.let { offsetCents(it.hz, midis[selected]) })
         } else {
             Column(Modifier.weight(1f).fillMaxWidth(), Arrangement.Center, Alignment.CenterHorizontally) {
                 Text(
@@ -141,7 +153,7 @@ fun TuneScreen() {
             }
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Instrument.tuning.forEachIndexed { s, midi ->
+            midis.forEachIndexed { s, midi ->
                 StringButton(s, midi, s == selected, Modifier.weight(1f)) {
                     selected = s
                     Player.playMidis(listOf(midi), 0)
@@ -224,6 +236,21 @@ private fun DrawScope.drawGauge(cents: Float, needleColor: Color) {
     }
     drawLine(needleColor, center, center + dir(cents.coerceIn(-50f, 50f)) * (radius - 8.dp.toPx()), 3.dp.toPx(), StrokeCap.Round)
     drawCircle(needleColor, 6.dp.toPx(), center)
+}
+
+@Composable
+private fun TuningChip(label: String, active: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(12.dp)
+    Box(
+        modifier
+            .background(if (active) AccentSoft else Card, shape)
+            .border(BorderStroke(1.dp, if (active) Accent else Line), shape)
+            .clickable(onClick = onClick)
+            .padding(vertical = 10.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(label, style = MaterialTheme.typography.labelLarge, color = if (active) Accent else TextColor)
+    }
 }
 
 @Composable

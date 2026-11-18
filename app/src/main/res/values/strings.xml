@@ -24,5 +24,8 @@
     <string name="tune_raise">↑ აუწიე · %1$s</string>
     <string name="tune_lower">↓ დაუწიე · %1$s</string>
     <string name="tune_string">სიმი %1$d</string>
+    <string name="tuning_classical">კლასიკური</string>
+    <string name="tuning_folk">ხალხური</string>
+    <string name="tuning_folk2">ხალხური 2</string>
     <string name="tune_listening">ისმენს…</string>
 </resources>

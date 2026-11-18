@@ -24,5 +24,8 @@
     <string name="tune_raise">↑ Raise · %1$s</string>
     <string name="tune_lower">↓ Lower · %1$s</string>
     <string name="tune_string">String %1$d</string>
+    <string name="tuning_classical">Classical</string>
+    <string name="tuning_folk">Folk</string>
+    <string name="tuning_folk2">Folk 2</string>
     <string name="tune_listening">Listening…</string>
 </resources>
