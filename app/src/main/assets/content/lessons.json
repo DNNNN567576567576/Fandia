@@ -1,0 +1,54 @@
+{
+  "units": [
+    {
+      "id": "tune",
+      "title": { "ka": "აწყობა", "en": "Tune up" },
+      "steps": [
+        { "type": "tune" }
+      ]
+    },
+    {
+      "id": "chords",
+      "title": { "ka": "აკორდების გახსენება", "en": "Remember the chords" },
+      "steps": [
+        { "type": "chord", "chord": "a" },
+        { "type": "chord", "chord": "d" },
+        { "type": "chord", "chord": "e7" },
+        { "type": "chord", "chord": "am" },
+        { "type": "chord", "chord": "g" },
+        { "type": "chord", "chord": "em" },
+        { "type": "chord", "chord": "c" }
+      ]
+    },
+    {
+      "id": "changes",
+      "title": { "ka": "გადასვლები", "en": "Chord changes" },
+      "steps": [
+        { "type": "change", "chords": ["am", "g"], "bpm": 60 },
+        { "type": "change", "chords": ["a", "d"], "bpm": 60 },
+        { "type": "change", "chords": ["a", "e7"], "bpm": 60 },
+        { "type": "change", "chords": ["em", "c"], "bpm": 60 },
+        { "type": "change", "chords": ["g", "d"], "bpm": 70 }
+      ]
+    },
+    {
+      "id": "patterns",
+      "title": { "ka": "რიტმები", "en": "Strum patterns" },
+      "steps": [
+        { "type": "pattern", "pattern": "DUDU", "meter": "2/4", "bpm": 80 },
+        { "type": "pattern", "pattern": "D.DUDU", "meter": "3/4", "bpm": 76 },
+        { "type": "pattern", "pattern": "D.DUD.DU", "meter": "4/4", "bpm": 72 }
+      ]
+    },
+    {
+      "id": "songs",
+      "title": { "ka": "პირველი სიმღერები", "en": "First songs" },
+      "steps": [
+        { "type": "song", "song": "diatso" },
+        { "type": "song", "song": "suliko" },
+        { "type": "song", "song": "mokhevis-qalo-tinao" },
+        { "type": "song", "song": "shkmeris-mta" }
+      ]
+    }
+  ]
+}

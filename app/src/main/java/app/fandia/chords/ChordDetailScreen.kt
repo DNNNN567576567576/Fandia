@@ -100,7 +100,7 @@ fun ChordDetailScreen(id: String, onBack: () -> Unit, onOpen: (String) -> Unit) 
 }
 
 @Composable
-private fun StringLines(frets: List<Int>) {
+internal fun StringLines(frets: List<Int>) {
     frets.withIndex().reversed().forEach { (s, f) -> // listed top to bottom like the diagram: 3, 2, 1
         val open = Instrument.noteName(Instrument.tuning[s])
         Text(

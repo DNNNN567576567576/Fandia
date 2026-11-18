@@ -153,7 +153,25 @@ Contrast (WCAG):
 
 **Rule:** text on an accent fill uses `bg` (5.0:1), never white (3.7:1 fails).
 
-Light theme: **open**. Derive it from the Walnut-and-Paper mockup with Amethyst as the accent, then check contrast.
+### Colour tokens (light, follows the system setting)
+
+| Token | Hex |
+|---|---|
+| `bg` | `#F7F4FA` |
+| `card` | `#FFFFFF` |
+| `line` | `#E2DAEE` |
+| `text` | `#1E1A2B` |
+| `muted` | `#6A6382` |
+| `accent` | `#6E45C9` |
+| `accentSoft` | `#ECE4FB` |
+| `gold` | `#94712E` |
+
+Contrast (WCAG):
+- text on bg/card: 15.6 / 17.0
+- muted: ≥ 5.2
+- accent on card: 6.3; on accentSoft: 5.1
+- gold on card: 4.5
+- `bg` on accent: 5.7. Filled accent buttons keep the dark-theme rule of using `bg` for text.
 
 ### Typography
 - Headings: Noto Serif Georgian.

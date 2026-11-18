@@ -34,4 +34,18 @@
     <string name="metronome_stop">მეტრონომის გაჩერება</string>
     <string name="autoscroll">ავტოსკროლი</string>
     <string name="often_with">ხშირად ერთად</string>
+    <string name="learn_next">შემდეგი ნაბიჯი · ეტაპი %1$d / %2$d</string>
+    <string name="learn_start">დაწყება</string>
+    <string name="learn_remember">ეს მახსოვს</string>
+    <string name="learn_all_done">ყველაფერი გაიარე</string>
+    <string name="learn_tune_title">ფანდურის აწყობა</string>
+    <string name="learn_pattern_title">რიტმი %1$s · %2$s</string>
+    <string name="learn_tune_hint">შეეხე სიმს და მიჰყევი ↑/↓ ისრებს, სანამ არ გამოჩნდება „აწყობილია“.</string>
+    <string name="learn_open_tuner">გახსენი ტიუნერი</string>
+    <string name="learn_all_shapes">ყველა ვარიანტი</string>
+    <string name="learn_change_hint">ყოველ ტაქტზე შეცვალე აკორდი</string>
+    <string name="learn_meter">ზომა %1$s · %2$d bpm</string>
+    <string name="learn_open_song">სიმღერის გახსნა</string>
+    <string name="learn_done">მზადაა</string>
+    <string name="learn_practised">გავიმეორე</string>
 </resources>

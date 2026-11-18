@@ -24,7 +24,37 @@ data class Song(
     val beats get() = meter.substringBefore('/').toInt()
 }
 
+@Serializable
+data class Step(
+    val type: String,
+    val chord: String? = null,
+    val chords: List<String> = emptyList(),
+    val song: String? = null,
+    val pattern: String? = null,
+    val meter: String? = null,
+    val bpm: Int = 60,
+) {
+    val beats get() = (pattern?.length ?: 0) / 2
+
+    /** False when the step refers to a chord or song that does not exist, or lacks what its type needs. */
+    fun valid(chordIds: Set<String>, songIds: Set<String>) = when (type) {
+        "tune" -> true
+        "chord" -> chord in chordIds
+        "change" -> chords.size == 2 && chords.all { it in chordIds }
+        "pattern" -> !pattern.isNullOrEmpty() && pattern.length % 2 == 0 && meter != null
+        "song" -> song in songIds
+        else -> false
+    }
+}
+
+@Serializable
+data class LearnUnit(val id: String, val title: Title, val steps: List<Step>)
+
+@Serializable
+private class Lessons(val units: List<LearnUnit>)
+
 object Content {
+    private var lessons: List<LearnUnit>? = null
     private var chords: List<Chord>? = null
     private var songs: List<Song>? = null
     private val lenient = Json { ignoreUnknownKeys = true }
@@ -47,4 +77,15 @@ object Content {
     fun chords(context: Context): List<Chord> = chords ?: parseChords(
         context.assets.open("content/chords.json").bufferedReader().use { it.readText() },
     ).also { chords = it }
+
+    fun parseLessons(json: String): List<LearnUnit> = lenient.decodeFromString<Lessons>(json).units
+
+    /** Units with unusable steps dropped; a unit left with no steps is dropped too. */
+    fun lessons(context: Context): List<LearnUnit> = lessons ?: run {
+        val chordIds = chords(context).map { it.id }.toSet()
+        val songIds = songs(context).map { it.id }.toSet()
+        parseLessons(context.assets.open("content/lessons.json").bufferedReader().use { it.readText() })
+            .map { u -> u.copy(steps = u.steps.filter { it.valid(chordIds, songIds) }) }
+            .filter { it.steps.isNotEmpty() }
+    }.also { lessons = it }
 }

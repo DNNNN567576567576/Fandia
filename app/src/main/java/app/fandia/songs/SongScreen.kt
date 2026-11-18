@@ -63,14 +63,14 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import app.fandia.R
-import app.fandia.audio.Metronome
 import app.fandia.audio.Player
 import app.fandia.audio.Synth
 import app.fandia.content.Content
+import app.fandia.ui.components.MetronomeControls
+import app.fandia.ui.components.StrumLane
+import app.fandia.ui.components.card
+import app.fandia.ui.components.rememberMetronome
 import app.fandia.ui.theme.Accent
-import app.fandia.ui.theme.AccentSoft
-import app.fandia.ui.theme.Bg
-import app.fandia.ui.theme.Card
 import app.fandia.ui.theme.Line
 import app.fandia.ui.theme.Muted
 import app.fandia.ui.theme.Text as TextColor
@@ -81,10 +81,7 @@ fun SongScreen(id: String, onBack: () -> Unit) {
     val context = LocalContext.current
     val song = remember(id) { Content.songs(context).first { it.id == id } }
     val chords = remember { Content.chords(context).associateBy { normChord(it.name) } }
-    val metro = remember { Metronome() }
-    var running by remember { mutableStateOf(false) }
-    var bpm by rememberSaveable { mutableIntStateOf(song.bpm.coerceIn(40, 200)) }
-    var active by remember { mutableIntStateOf(-1) }
+    val metro = rememberMetronome(song.bpm, song.beats, song.pattern.length)
     val scroll = rememberScrollState()
     var auto by remember { mutableStateOf(false) }
     var speed by rememberSaveable { mutableFloatStateOf(30f) } // dp per second
@@ -96,29 +93,12 @@ fun SongScreen(id: String, onBack: () -> Unit) {
         view.keepScreenOn = true
         onDispose { view.keepScreenOn = false }
     }
-    // Silence the metronome and scrolling when the app goes to the background.
+    // Stop auto-scroll when the app goes to the background.
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle) {
-        val observer = LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_STOP) { running = false; auto = false } }
+        val observer = LifecycleEventObserver { _, e -> if (e == Lifecycle.Event.ON_STOP) auto = false }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
-    }
-    // Restarts on every bpm change; the finally block also covers leaving the screen.
-    LaunchedEffect(running, bpm) {
-        if (!running) return@LaunchedEffect
-        try {
-            if (!metro.start(bpm, song.beats)) {
-                running = false
-                return@LaunchedEffect
-            }
-            val perEighth = metro.framesPerBar / song.pattern.length.toFloat()
-            while (true) {
-                withFrameNanos { active = (metro.position() / perEighth).toInt().coerceIn(0, song.pattern.length - 1) }
-            }
-        } finally {
-            metro.stop()
-            active = -1
-        }
     }
     LaunchedEffect(auto, speed) {
         if (!auto) return@LaunchedEffect
@@ -144,25 +124,8 @@ fun SongScreen(id: String, onBack: () -> Unit) {
             }
         }
         Column(Modifier.padding(top = 12.dp).card().padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally)) {
-                song.pattern.forEachIndexed { i, c -> StrokeCell(c, i == active, Modifier.weight(1f).widthIn(max = 40.dp).aspectRatio(1f)) }
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    Modifier.size(52.dp).background(Accent, CircleShape).clickable { running = !running },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        painterResource(if (running) R.drawable.ic_stop else R.drawable.ic_play),
-                        stringResource(if (running) R.string.metronome_stop else R.string.metronome_start),
-                        tint = Bg,
-                    )
-                }
-                Spacer(Modifier.weight(1f))
-                StepButton("−") { bpm = (bpm - 2).coerceAtLeast(40) }
-                Text("$bpm", Modifier.widthIn(min = 56.dp), style = MaterialTheme.typography.titleLarge, color = TextColor, textAlign = TextAlign.Center)
-                StepButton("+") { bpm = (bpm + 2).coerceAtMost(200) }
-            }
+            StrumLane(song.pattern, metro.active)
+            MetronomeControls(metro)
         }
         Column(
             Modifier
@@ -223,37 +186,6 @@ fun SongScreen(id: String, onBack: () -> Unit) {
                 valueRange = 10f..120f,
                 colors = SliderDefaults.colors(thumbColor = Accent, activeTrackColor = Accent, inactiveTrackColor = Line),
             )
-        }
-    }
-}
-
-private fun Modifier.card(): Modifier {
-    val shape = RoundedCornerShape(16.dp)
-    return background(Card, shape).border(BorderStroke(1.dp, Line), shape)
-}
-
-@Composable
-private fun StepButton(label: String, onClick: () -> Unit) {
-    Box(Modifier.size(44.dp).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
-        Text(label, style = MaterialTheme.typography.titleLarge, color = Accent)
-    }
-}
-
-@Composable
-private fun StrokeCell(c: Char, on: Boolean, modifier: Modifier) {
-    val shape = CircleShape
-    Canvas(modifier.background(if (on) AccentSoft else Color.Transparent, shape).border(BorderStroke(1.dp, if (on) Accent else Line), shape)) {
-        val mid = Offset(size.width / 2, size.height / 2)
-        if (c == '.') {
-            drawCircle(Muted, size.minDimension * 0.07f, mid)
-        } else {
-            val h = size.minDimension * 0.22f // half the arrow's length; arrowhead wings are 0.5 of that
-            val dir = if (c == 'D') 1f else -1f
-            val sw = size.minDimension * 0.07f
-            val tip = Offset(mid.x, mid.y + dir * h)
-            drawLine(TextColor, Offset(mid.x, mid.y - dir * h), tip, sw, StrokeCap.Round)
-            drawLine(TextColor, tip, Offset(mid.x - h * 0.6f, tip.y - dir * h * 0.6f), sw, StrokeCap.Round)
-            drawLine(TextColor, tip, Offset(mid.x + h * 0.6f, tip.y - dir * h * 0.6f), sw, StrokeCap.Round)
         }
     }
 }

@@ -35,6 +35,8 @@ import androidx.navigation.compose.rememberNavController
 import app.fandia.chords.ChordDetailScreen
 import app.fandia.chords.ChordsScreen
 import app.fandia.learn.LearnScreen
+import app.fandia.learn.StepScreen
+import app.fandia.learn.UnitScreen
 import app.fandia.songs.SongScreen
 import app.fandia.songs.SongsScreen
 import app.fandia.tune.TuneScreen
@@ -72,6 +74,17 @@ class MainActivity : AppCompatActivity() {
 private fun FandiaApp() {
     val nav = rememberNavController()
     val current = nav.currentBackStackEntryAsState().value?.destination?.route
+    fun goTab(tab: Tab) {
+        if (current?.startsWith(tab.route) == true) {
+            nav.popBackStack(tab.route, inclusive = false)
+            return
+        }
+        nav.navigate(tab.route) {
+            popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
     Scaffold(
         containerColor = Bg,
         bottomBar = {
@@ -81,17 +94,7 @@ private fun FandiaApp() {
                     Tab.entries.forEach { tab ->
                         NavigationBarItem(
                             selected = current?.startsWith(tab.route) == true,
-                            onClick = {
-                                if (current?.startsWith(tab.route) == true) {
-                                    nav.popBackStack(tab.route, inclusive = false)
-                                    return@NavigationBarItem
-                                }
-                                nav.navigate(tab.route) {
-                                    popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
+                            onClick = { goTab(tab) },
                             icon = { Icon(painterResource(tab.icon), contentDescription = null) },
                             label = { Text(stringResource(tab.label)) },
                             colors = NavigationBarItemDefaults.colors(
@@ -108,7 +111,29 @@ private fun FandiaApp() {
         },
     ) { pad ->
         NavHost(nav, startDestination = Tab.Learn.route, modifier = Modifier.padding(pad)) {
-            composable(Tab.Learn.route) { LearnScreen() }
+            composable(Tab.Learn.route) {
+                LearnScreen({ nav.navigate("learn/$it") }, { nav.navigate("learn/${it.unit.id}/${it.index}") }) { goTab(Tab.Songs) }
+            }
+            composable("learn/{unitId}") {
+                UnitScreen(it.arguments!!.getString("unitId")!!, { nav.popBackStack() }) { ref -> nav.navigate("learn/${ref.unit.id}/${ref.index}") }
+            }
+            composable("learn/{unitId}/{index}") {
+                StepScreen(
+                    it.arguments!!.getString("unitId")!!,
+                    it.arguments!!.getString("index")!!.toInt(),
+                    onBack = { nav.popBackStack() },
+                    onNext = { next ->
+                        if (next == null) {
+                            nav.popBackStack(Tab.Learn.route, inclusive = false)
+                        } else {
+                            nav.navigate("learn/${next.unit.id}/${next.index}") { popUpTo("learn/{unitId}/{index}") { inclusive = true } }
+                        }
+                    },
+                    onTuner = { goTab(Tab.Tune) },
+                    onChord = { id -> nav.navigate("chords/$id") },
+                    onSong = { id -> nav.navigate("songs/$id") },
+                )
+            }
             composable(Tab.Chords.route) { ChordsScreen { nav.navigate("chords/$it") } }
             composable("chords/{id}") { ChordDetailScreen(it.arguments!!.getString("id")!!, { nav.popBackStack() }) { id -> nav.navigate("chords/$id") } }
             composable(Tab.Songs.route) { SongsScreen { nav.navigate("songs/$it") } }
