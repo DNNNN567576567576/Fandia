@@ -1,7 +1,10 @@
 package app.fandia.tune
 
+import app.fandia.audio.Instrument
+import kotlin.math.abs
 import kotlin.math.log2
 import kotlin.math.min
+import kotlin.math.round
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
@@ -14,11 +17,20 @@ fun pitchOf(hz: Double): Pitch {
     return Pitch(hz, n, ((m - n) * 100).toFloat())
 }
 
+/** Cents from the target note's pitch class in the nearest octave, -600..+600: never more than half an octave away. */
+fun offsetCents(hz: Double, targetMidi: Int): Double {
+    val c = 1200 * log2(hz / Instrument.hz(targetMidi))
+    return c - 1200 * round(c / 1200)
+}
+
+/** Index of the open string closest to hz by [offsetCents]. */
+fun autoTarget(hz: Double): Int = Instrument.tuning.indices.minBy { abs(offsetCents(hz, Instrument.tuning[it])) }
+
 /** YIN pitch detection (de Cheveigné & Kawahara 2002) on one analysis window. */
 object Yin {
     private const val THRESHOLD = 0.15
     private const val SILENCE_RMS = 0.005
-    private const val MIN_HZ = 70.0
+    private const val MIN_HZ = 180.0 // panduri strings never sit below ~A3; ignores room hum
     private const val MAX_HZ = 1500.0
 
     /** Frequency in Hz, or null when the window is silent or has no clear pitch. */

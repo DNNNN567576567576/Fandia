@@ -21,6 +21,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -29,6 +30,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -85,6 +87,7 @@ fun TuneScreen() {
     var granted by remember { mutableStateOf(hasMic()) }
     var denied by remember { mutableStateOf(false) }
     var pitch by remember { mutableStateOf<Pitch?>(null) }
+    var selected by remember { mutableStateOf<Int?>(null) } // null = auto
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
         granted = it
         denied = !it
@@ -103,10 +106,11 @@ fun TuneScreen() {
         }
     }
 
+    val target = selected ?: pitch?.let { autoTarget(it.hz) }
     Column(Modifier.fillMaxSize().padding(20.dp)) {
         Text(stringResource(R.string.tab_tune), style = MaterialTheme.typography.displayLarge)
         if (granted) {
-            Reading(pitch)
+            Reading(pitch, target?.let { t -> pitch?.let { offsetCents(it.hz, Instrument.tuning[t]) } })
         } else {
             Column(Modifier.weight(1f).fillMaxWidth(), Arrangement.Center, Alignment.CenterHorizontally) {
                 Text(
@@ -133,7 +137,10 @@ fun TuneScreen() {
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Instrument.tuning.forEachIndexed { s, midi ->
-                StringButton(s, midi, pitch?.let { it.midi % 12 == midi % 12 } == true, Modifier.weight(1f))
+                StringButton(s, midi, s == target, s == selected, Modifier.weight(1f)) {
+                    selected = if (selected == s) null else s
+                    Player.playMidis(listOf(midi), 0)
+                }
             }
         }
         Row(
@@ -155,9 +162,9 @@ fun TuneScreen() {
 }
 
 @Composable
-private fun ColumnScope.Reading(pitch: Pitch?) {
-    val inTune = pitch != null && abs(pitch.cents) <= IN_TUNE_CENTS
-    val needle by animateFloatAsState(pitch?.cents ?: 0f, tween(200), label = "needle")
+private fun ColumnScope.Reading(pitch: Pitch?, offset: Double?) {
+    val inTune = offset != null && abs(offset) <= IN_TUNE_CENTS
+    val needle by animateFloatAsState(offset?.toFloat() ?: 0f, tween(200), label = "needle")
     val needleColor = if (pitch == null) Line else Accent
     Canvas(Modifier.padding(top = 24.dp).fillMaxWidth().height(150.dp)) { drawGauge(needle, needleColor) }
     Column(Modifier.weight(1f).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -165,9 +172,15 @@ private fun ColumnScope.Reading(pitch: Pitch?) {
             pitch?.let { Instrument.noteName(it.midi) } ?: "—",
             style = MaterialTheme.typography.displayLarge.copy(fontSize = 64.sp, lineHeight = 76.sp),
         )
-        if (pitch != null) {
+        if (pitch != null && offset != null) {
+            val amount = if (abs(offset) >= 100) {
+                stringResource(R.string.tune_semitones, String.format(Locale.ROOT, "%.1f", abs(offset) / 100))
+            } else {
+                stringResource(R.string.tune_cents, abs(offset).roundToInt())
+            }
             Text(
-                if (inTune) stringResource(R.string.tune_in_tune) else stringResource(R.string.tune_cents, pitch.cents.roundToInt()),
+                if (inTune) stringResource(R.string.tune_in_tune)
+                else stringResource(if (offset < 0) R.string.tune_raise else R.string.tune_lower, amount),
                 style = MaterialTheme.typography.titleMedium,
                 color = if (inTune) Accent else Muted,
             )
@@ -209,13 +222,13 @@ private fun DrawScope.drawGauge(cents: Float, needleColor: Color) {
 }
 
 @Composable
-private fun StringButton(index: Int, midi: Int, active: Boolean, modifier: Modifier) {
+private fun StringButton(index: Int, midi: Int, active: Boolean, manual: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
     Column(
         modifier
             .background(if (active) AccentSoft else Card, shape)
             .border(BorderStroke(1.dp, if (active) Accent else Line), shape)
-            .clickable { Player.playMidis(listOf(midi), 0) }
+            .clickable(onClick = onClick)
             .padding(vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -225,6 +238,7 @@ private fun StringButton(index: Int, midi: Int, active: Boolean, modifier: Modif
             style = MaterialTheme.typography.headlineMedium,
             color = if (active) Accent else TextColor,
         )
+        Box(Modifier.padding(top = 2.dp).size(4.dp).background(if (manual) Accent else Color.Transparent, CircleShape))
     }
 }
 

@@ -18,7 +18,10 @@
     <string name="tune_mic_needed">მიკროფონი საჭიროა აწყობისთვის</string>
     <string name="tune_allow">ნებართვის მიცემა</string>
     <string name="tune_in_tune">აწყობილია</string>
-    <string name="tune_cents">%1$+d ცენტი</string>
+    <string name="tune_cents">%1$d ცენტი</string>
+    <string name="tune_semitones">%1$s ნახევარტონი</string>
+    <string name="tune_raise">↑ აუწიე · %1$s</string>
+    <string name="tune_lower">↓ დაუწიე · %1$s</string>
     <string name="tune_string">სიმი %1$d</string>
     <string name="tune_listening">ისმენს…</string>
 </resources>

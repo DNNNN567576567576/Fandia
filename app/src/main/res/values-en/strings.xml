@@ -18,7 +18,10 @@
     <string name="tune_mic_needed">The tuner needs the microphone</string>
     <string name="tune_allow">Allow microphone</string>
     <string name="tune_in_tune">In tune</string>
-    <string name="tune_cents">%1$+d cents</string>
+    <string name="tune_cents">%1$d cents</string>
+    <string name="tune_semitones">%1$s semitones</string>
+    <string name="tune_raise">↑ Raise · %1$s</string>
+    <string name="tune_lower">↓ Lower · %1$s</string>
     <string name="tune_string">String %1$d</string>
     <string name="tune_listening">Listening…</string>
 </resources>
