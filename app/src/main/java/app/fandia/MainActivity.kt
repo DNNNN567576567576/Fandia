@@ -82,6 +82,10 @@ private fun FandiaApp() {
                         NavigationBarItem(
                             selected = current?.startsWith(tab.route) == true,
                             onClick = {
+                                if (current?.startsWith(tab.route) == true) {
+                                    nav.popBackStack(tab.route, inclusive = false)
+                                    return@NavigationBarItem
+                                }
                                 nav.navigate(tab.route) {
                                     popUpTo(nav.graph.findStartDestination().id) { saveState = true }
                                     launchSingleTop = true

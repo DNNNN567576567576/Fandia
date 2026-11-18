@@ -6,6 +6,7 @@ import app.fandia.content.Content
 import app.fandia.content.Song
 import app.fandia.content.Title
 import app.fandia.songs.Segment
+import app.fandia.songs.groupWords
 import app.fandia.songs.parseChordPro
 import app.fandia.songs.practicePairs
 import kotlin.math.abs
@@ -30,6 +31,30 @@ class M3Test {
         assertEquals("ტესტი", song.title.ka)
         assertEquals(song.beats * 2, song.pattern.length)
         assertEquals(listOf(Segment("A", "la la "), Segment("D", "la")), parseChordPro(song.lines[0]))
+    }
+
+    @Test
+    fun badSongsRejected() {
+        val ok = """{"id":"a","title":{"ka":"k","en":"e"},"meter":"3/4","bpm":80,"pattern":"D.DUDU","lines":[]}"""
+        assertEquals(3, Content.parseSong(ok).beats)
+        val bad = listOf(
+            "{not json",
+            ok.replace("3/4", "x"),
+            ok.replace("3/4", "0/4"),
+            ok.replace("\"D.DUDU\"", "\"\""),
+            ok.replace("D.DUDU", "D.DU"),
+            ok.replace("D.DUDU", "D.DUDX"),
+        )
+        bad.forEach { b -> assertTrue(runCatching { Content.parseSong(b) }.isFailure) }
+        assertEquals(listOf(ok), (bad + ok).filter { runCatching { Content.parseSong(it) }.isSuccess })
+    }
+
+    @Test
+    fun wordGroups() {
+        val g = groupWords(parseChordPro("[G]მოხ ქა[C]ლო [G]თი[C]ნა[G]ო"))
+        assertEquals(3, g.size)
+        assertEquals(3, g.last().size)
+        assertEquals(emptyList<List<Segment>>(), groupWords(emptyList()))
     }
 
     private fun song(vararg lines: String) = Song("s", Title("", ""), "3/4", 80, "D.DUDU", lines.toList())

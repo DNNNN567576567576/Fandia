@@ -40,6 +40,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
@@ -82,11 +83,11 @@ fun SongScreen(id: String, onBack: () -> Unit) {
     val chords = remember { Content.chords(context).associateBy { normChord(it.name) } }
     val metro = remember { Metronome() }
     var running by remember { mutableStateOf(false) }
-    var bpm by remember { mutableIntStateOf(song.bpm.coerceIn(40, 200)) }
+    var bpm by rememberSaveable { mutableIntStateOf(song.bpm.coerceIn(40, 200)) }
     var active by remember { mutableIntStateOf(-1) }
     val scroll = rememberScrollState()
     var auto by remember { mutableStateOf(false) }
-    var speed by remember { mutableFloatStateOf(30f) } // dp per second
+    var speed by rememberSaveable { mutableFloatStateOf(30f) } // dp per second
     val density = LocalDensity.current.density
 
     // Keep the screen awake while a song is open.
@@ -106,7 +107,10 @@ fun SongScreen(id: String, onBack: () -> Unit) {
     LaunchedEffect(running, bpm) {
         if (!running) return@LaunchedEffect
         try {
-            metro.start(bpm, song.beats)
+            if (!metro.start(bpm, song.beats)) {
+                running = false
+                return@LaunchedEffect
+            }
             val perEighth = metro.framesPerBar / song.pattern.length.toFloat()
             while (true) {
                 withFrameNanos { active = (metro.position() / perEighth).toInt().coerceIn(0, song.pattern.length - 1) }
@@ -179,20 +183,24 @@ fun SongScreen(id: String, onBack: () -> Unit) {
                     val segments = parseChordPro(line)
                     val hasChords = segments.any { it.chord != null }
                     FlowRow(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                        segments.forEach { seg ->
-                            val chord = seg.chord?.let { chords[normChord(it)] }
-                            Column {
-                                if (hasChords) {
-                                    Text(
-                                        seg.chord ?: " ",
-                                        Modifier
-                                            .then(if (chord != null) Modifier.clickable { Player.play(chord.shapes[0], Synth.STRUM_MS) } else Modifier)
-                                            .padding(end = 6.dp),
-                                        style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp),
-                                        color = if (chord != null) Accent else Muted,
-                                    )
+                        groupWords(segments).forEach { word ->
+                            Row {
+                                word.forEach { seg ->
+                                    val chord = seg.chord?.let { chords[normChord(it)] }
+                                    Column {
+                                        if (hasChords) {
+                                            Text(
+                                                seg.chord ?: " ",
+                                                Modifier
+                                                    .then(if (chord != null) Modifier.clickable { Player.play(chord.shapes[0], Synth.STRUM_MS) } else Modifier)
+                                                    .padding(end = 6.dp),
+                                                style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp),
+                                                color = if (chord != null) Accent else Muted,
+                                            )
+                                        }
+                                        Text(seg.text, style = MaterialTheme.typography.bodyLarge, color = TextColor)
+                                    }
                                 }
-                                Text(seg.text, style = MaterialTheme.typography.bodyLarge, color = TextColor)
                             }
                         }
                     }

@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.SystemClock
 import android.provider.Settings
 import android.util.Log
 import androidx.activity.compose.LocalActivity
@@ -42,6 +43,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -87,10 +89,11 @@ fun TuneScreen() {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     fun hasMic() = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
     var granted by remember { mutableStateOf(hasMic()) }
-    var denied by remember { mutableStateOf(false) }
+    var denied by rememberSaveable { mutableStateOf(false) }
     var pitch by remember { mutableStateOf<Pitch?>(null) }
     // The player always picks the string: guessing it from pitch fails on an untuned instrument.
-    var selected by remember { mutableStateOf(0) }
+    var selected by rememberSaveable { mutableStateOf(0) }
+    val muteUntil = remember { longArrayOf(0) } // ignore the mic while our own reference tone plays
     val prefs = remember { context.getSharedPreferences("fandia", Context.MODE_PRIVATE) }
     var tuningIdx by remember { mutableStateOf(prefs.getInt("tuning", 0).coerceIn(Instrument.tunings.indices)) }
     val midis = Instrument.tunings[tuningIdx].midis
@@ -106,6 +109,10 @@ fun TuneScreen() {
         lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             try {
                 Tuner.readings().collect {
+                    if (SystemClock.elapsedRealtime() < muteUntil[0]) {
+                        pitch = null
+                        return@collect
+                    }
                     pitch = it
                     // shortcut: pitch numbers only (no audio) go to logcat so Claude can read them over adb when the user asks; drop before a store release
                     if (it != null) Log.d("FandiaTuner", "tuning $tuningIdx string ${selected + 1} ${"%.1f".format(java.util.Locale.ROOT, it.hz)} Hz")
@@ -156,6 +163,7 @@ fun TuneScreen() {
             midis.forEachIndexed { s, midi ->
                 StringButton(s, midi, s == selected, Modifier.weight(1f)) {
                     selected = s
+                    muteUntil[0] = SystemClock.elapsedRealtime() + 2500
                     Player.playMidis(listOf(midi), 0)
                 }
             }

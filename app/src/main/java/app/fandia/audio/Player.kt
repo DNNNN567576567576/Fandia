@@ -3,6 +3,7 @@ package app.fandia.audio
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
+import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -21,15 +22,21 @@ object Player {
     fun playMidis(midis: List<Int>, gapMs: Int) {
         job?.cancel()
         job = scope.launch {
-            val pcm = Synth.chord(midis, gapMs)
-            // shortcut: one static AudioTrack per chord; the metronome has its own track, so the two do not interfere
-            val next = staticTrack(pcm)
-            synchronized(this@Player) {
-                if (!isActive) return@synchronized next.release()
-                track?.run { stop(); release() }
-                next.write(pcm, 0, pcm.size)
-                next.play()
-                track = next
+            var next: AudioTrack? = null
+            try {
+                val pcm = Synth.chord(midis, gapMs)
+                // shortcut: one static AudioTrack per chord; the metronome has its own track, so the two do not interfere
+                next = staticTrack(pcm)
+                synchronized(this@Player) {
+                    if (!isActive) return@synchronized next.release()
+                    track?.run { stop(); release() }
+                    next.write(pcm, 0, pcm.size)
+                    next.play()
+                    track = next
+                }
+            } catch (e: Exception) {
+                Log.w("FandiaPlayer", "playback failed", e)
+                next?.release()
             }
         }
     }

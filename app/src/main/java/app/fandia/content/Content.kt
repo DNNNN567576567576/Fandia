@@ -29,11 +29,16 @@ object Content {
     private var songs: List<Song>? = null
     private val lenient = Json { ignoreUnknownKeys = true }
 
-    fun parseSong(json: String): Song = lenient.decodeFromString(json)
+    /** Throws on malformed JSON or an unusable meter/pattern, so a bad file can be skipped. */
+    fun parseSong(json: String): Song = lenient.decodeFromString<Song>(json).also {
+        val n = Regex("(\\d+)/(\\d+)").matchEntire(it.meter)?.groupValues?.get(1)?.toIntOrNull()
+        require(n != null && n >= 1) { "bad meter ${it.meter}" }
+        require(it.pattern.length == n * 2 && it.pattern.all { c -> c in "DU." }) { "bad pattern ${it.pattern}" }
+    }
 
     fun songs(context: Context): List<Song> = songs ?: (context.assets.list("content/songs") ?: emptyArray())
         .filter { it.endsWith(".json") }
-        .map { parseSong(context.assets.open("content/songs/$it").bufferedReader().use { r -> r.readText() }) }
+        .mapNotNull { runCatching { parseSong(context.assets.open("content/songs/$it").bufferedReader().use { r -> r.readText() }) }.getOrNull() }
         .sortedBy { it.title.ka }
         .also { songs = it }
 

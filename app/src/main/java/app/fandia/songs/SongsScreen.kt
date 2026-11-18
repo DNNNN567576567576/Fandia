@@ -47,7 +47,7 @@ fun SongsScreen(onOpen: (String) -> Unit) {
 @Composable
 private fun SongRow(song: Song, onOpen: (String) -> Unit) {
     Row(Modifier.fillMaxWidth().clickable { onOpen(song.id) }.padding(vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(1f).padding(end = 12.dp)) {
             Text(song.title.ka, style = MaterialTheme.typography.headlineMedium)
             Text(song.title.en, style = MaterialTheme.typography.bodyLarge, color = Muted)
         }

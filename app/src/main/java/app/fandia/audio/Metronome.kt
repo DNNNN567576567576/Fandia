@@ -1,6 +1,7 @@
 package app.fandia.audio
 
 import android.media.AudioTrack
+import android.util.Log
 import kotlin.math.PI
 import kotlin.math.exp
 import kotlin.math.roundToInt
@@ -12,14 +13,23 @@ class Metronome {
     var framesPerBar = 1
         private set
 
-    fun start(bpm: Int, beats: Int) {
+    /** Returns false (and stays silent) if the audio track could not be started. */
+    fun start(bpm: Int, beats: Int): Boolean {
         stop()
         val pcm = bar(bpm, beats)
         framesPerBar = pcm.size
-        track = staticTrack(pcm).apply {
-            write(pcm, 0, pcm.size)
-            setLoopPoints(0, pcm.size, -1)
-            play()
+        var t: AudioTrack? = null
+        return try {
+            t = staticTrack(pcm)
+            t.write(pcm, 0, pcm.size)
+            t.setLoopPoints(0, pcm.size, -1)
+            t.play()
+            track = t
+            true
+        } catch (e: Exception) {
+            Log.w("FandiaMetronome", "start failed", e)
+            t?.release()
+            false
         }
     }
 
