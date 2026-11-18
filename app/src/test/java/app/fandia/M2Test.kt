@@ -64,12 +64,11 @@ class M2Test {
 
     @Test
     fun offsetToTarget() {
-        assertEquals(0.0, offsetCents(329.63, 76), 0.5) // E4 vs E5: other octave
-        assertEquals(-100.0, offsetCents(311.13, 76), 0.5)
-        assertEquals(100.0, offsetCents(466.16, 69), 0.5)
-        assertEquals(-100.0, offsetCents(415.30, 69), 0.5)
-        assertEquals(0.0, offsetCents(440.0, 69), 1e-9)
-        var hz = 70.0
-        while (hz < 1500) { assertTrue(offsetCents(hz, 73) in -600.0..600.0); hz *= 1.013 }
+        assertEquals(0.0, offsetCents(220.0, 57), 1e-9) // A3 on the bass string
+        assertEquals(-100.0, offsetCents(311.13, 64), 0.5) // E♭4 vs E4: raise one semitone
+        assertEquals(800.0, offsetCents(349.23, 57), 0.5) // F4 on the A3 string: lower 8, never "raise to A4"
+        assertEquals(-1200.0, offsetCents(164.81, 64), 0.5) // an octave low reads as an octave low
+        var hz = 150.0 // whatever is heard, the advice never points above the target
+        while (hz < 1500) { assertTrue(offsetCents(hz, 57) < 0 == hz < 220.0); hz *= 1.013 }
     }
 }

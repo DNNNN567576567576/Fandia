@@ -17,11 +17,8 @@ fun pitchOf(hz: Double): Pitch {
     return Pitch(hz, n, ((m - n) * 100).toFloat())
 }
 
-/** Cents from the target note's pitch class in the nearest octave, -600..+600: never more than half an octave away. */
-fun offsetCents(hz: Double, targetMidi: Int): Double {
-    val c = 1200 * log2(hz / Instrument.hz(targetMidi))
-    return c - 1200 * round(c / 1200)
-}
+/** Cents from the exact target pitch (no octave folding, so "raise" never leads past the string's proper pitch). */
+fun offsetCents(hz: Double, targetMidi: Int): Double = 1200 * log2(hz / Instrument.hz(targetMidi))
 
 /** YIN pitch detection (de Cheveigné & Kawahara 2002) on one analysis window. */
 object Yin {
