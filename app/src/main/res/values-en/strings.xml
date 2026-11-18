@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Fandia</string>
+    <string name="tab_learn">Learn</string>
+    <string name="tab_chords">Chords</string>
+    <string name="tab_songs">Songs</string>
+    <string name="tab_tune">Tune</string>
+    <string name="coming_soon">Coming soon</string>
+    <string name="not_checked">Not checked</string>
+    <string name="not_checked_hint">Not checked — try it on your panduri</string>
+    <string name="strum">Strum</string>
+    <string name="one_by_one">One by one</string>
+    <string name="back">Back</string>
+    <string name="diagram_fret">string %1$d fret %2$d</string>
+    <string name="diagram_open">string %1$d open</string>
+    <string name="string_line_fret">%1$d · %2$s → %3$s (%4$d)</string>
+    <string name="string_line_open">%1$d · %2$s (open)</string>
+</resources>

@@ -1,0 +1,113 @@
+package app.fandia
+
+import android.os.Bundle
+import androidx.activity.SystemBarStyle
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.core.os.LocaleListCompat
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import app.fandia.chords.ChordDetailScreen
+import app.fandia.chords.ChordsScreen
+import app.fandia.learn.LearnScreen
+import app.fandia.songs.SongsScreen
+import app.fandia.tune.TuneScreen
+import app.fandia.ui.theme.AccentSoft
+import app.fandia.ui.theme.Bg
+import app.fandia.ui.theme.FandiaTheme
+import app.fandia.ui.theme.Line
+import app.fandia.ui.theme.Muted
+import app.fandia.ui.theme.Text as TextColor
+
+private enum class Tab(val route: String, @StringRes val label: Int, @DrawableRes val icon: Int) {
+    Learn("learn", R.string.tab_learn, R.drawable.ic_learn),
+    Chords("chords", R.string.tab_chords, R.drawable.ic_chords),
+    Songs("songs", R.string.tab_songs, R.drawable.ic_songs),
+    Tune("tune", R.string.tab_tune, R.drawable.ic_tune),
+}
+
+class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        val bg = Bg.toArgb()
+        // SystemBarStyle.dark => light status-bar icons.
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(bg), navigationBarStyle = SystemBarStyle.dark(bg))
+        super.onCreate(savedInstanceState)
+        // Georgian is the app default regardless of phone language; applied once (after super: AppCompat needs a live delegate on API 33+) so later user choices in system settings stick.
+        val prefs = getSharedPreferences("fandia", MODE_PRIVATE)
+        if (!prefs.getBoolean("locale_default_applied", false)) {
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("ka"))
+            prefs.edit().putBoolean("locale_default_applied", true).apply()
+        }
+        setContent { FandiaTheme { FandiaApp() } }
+    }
+}
+
+@Composable
+private fun FandiaApp() {
+    val nav = rememberNavController()
+    val current = nav.currentBackStackEntryAsState().value?.destination?.route
+    Scaffold(
+        containerColor = Bg,
+        bottomBar = {
+            Column {
+                Box(Modifier.fillMaxWidth().height(1.dp).background(Line))
+                NavigationBar(containerColor = Bg, tonalElevation = 0.dp) {
+                    Tab.entries.forEach { tab ->
+                        NavigationBarItem(
+                            selected = current?.startsWith(tab.route) == true,
+                            onClick = {
+                                nav.navigate(tab.route) {
+                                    popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            },
+                            icon = { Icon(painterResource(tab.icon), contentDescription = null) },
+                            label = { Text(stringResource(tab.label)) },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = TextColor,
+                                selectedTextColor = TextColor,
+                                unselectedIconColor = Muted,
+                                unselectedTextColor = Muted,
+                                indicatorColor = AccentSoft,
+                            ),
+                        )
+                    }
+                }
+            }
+        },
+    ) { pad ->
+        NavHost(nav, startDestination = Tab.Learn.route, modifier = Modifier.padding(pad)) {
+            composable(Tab.Learn.route) { LearnScreen() }
+            composable(Tab.Chords.route) { ChordsScreen { nav.navigate("chords/$it") } }
+            composable("chords/{id}") { ChordDetailScreen(it.arguments!!.getString("id")!!) { nav.popBackStack() } }
+            composable(Tab.Songs.route) { SongsScreen() }
+            composable(Tab.Tune.route) { TuneScreen() }
+        }
+    }
+}

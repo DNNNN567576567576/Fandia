@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ფანდია</string>
+    <string name="tab_learn">სწავლა</string>
+    <string name="tab_chords">აკორდები</string>
+    <string name="tab_songs">სიმღერები</string>
+    <string name="tab_tune">აწყობა</string>
+    <string name="coming_soon">მალე</string>
+    <string name="not_checked">შეუმოწმებელი</string>
+    <string name="not_checked_hint">შეუმოწმებელი — შეამოწმე ფანდურზე</string>
+    <string name="strum">დაკვრა</string>
+    <string name="one_by_one">თითო სიმი</string>
+    <string name="back">უკან</string>
+    <string name="diagram_fret">სიმი %1$d, ლადი %2$d</string>
+    <string name="diagram_open">სიმი %1$d, ღია</string>
+    <string name="string_line_fret">%1$d · %2$s → %3$s (%4$d)</string>
+    <string name="string_line_open">%1$d · %2$s (ღია)</string>
+</resources>
