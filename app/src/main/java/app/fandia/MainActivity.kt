@@ -42,6 +42,7 @@ import app.fandia.songs.SongsScreen
 import app.fandia.tune.TuneScreen
 import app.fandia.ui.theme.AccentSoft
 import app.fandia.ui.theme.Bg
+import app.fandia.ui.theme.FandiaColors
 import app.fandia.ui.theme.FandiaTheme
 import app.fandia.ui.theme.Line
 import app.fandia.ui.theme.Muted
@@ -56,9 +57,10 @@ private enum class Tab(val route: String, @StringRes val label: Int, @DrawableRe
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        val bg = Bg.toArgb()
-        // SystemBarStyle.dark => light status-bar icons.
-        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(bg), navigationBarStyle = SystemBarStyle.dark(bg))
+        // auto: dark icons on the light scrim, light icons on the dark scrim.
+        val light = FandiaColors.Light.bg.toArgb()
+        val dark = FandiaColors.Dark.bg.toArgb()
+        enableEdgeToEdge(statusBarStyle = SystemBarStyle.auto(light, dark), navigationBarStyle = SystemBarStyle.auto(light, dark))
         super.onCreate(savedInstanceState)
         // Georgian is the app default regardless of phone language; applied once (after super: AppCompat needs a live delegate on API 33+) so later user choices in system settings stick.
         val prefs = getSharedPreferences("fandia", MODE_PRIVATE)

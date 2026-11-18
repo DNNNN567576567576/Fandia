@@ -48,4 +48,6 @@
     <string name="learn_open_song">Open the song</string>
     <string name="learn_done">Done</string>
     <string name="learn_practised">Practised again</string>
+    <string name="lang_other">ქა</string>
+    <string name="lang_switch">Switch language</string>
 </resources>

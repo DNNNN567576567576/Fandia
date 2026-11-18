@@ -1,5 +1,6 @@
 package app.fandia.learn
 
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -37,6 +38,9 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.core.os.LocaleListCompat
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.fandia.R
@@ -133,13 +137,21 @@ private fun Header() {
                 listOf(60, 45, 30).forEach { Box(Modifier.width(it.dp).height(1.dp).background(Gold)) }
             }
         }
+        val line = Line
+        val switchCd = stringResource(R.string.lang_switch)
+        val toTag = if (LocalConfiguration.current.locales[0].language == "en") "ka" else "en"
+        Box(
+            Modifier.size(44.dp).semantics { contentDescription = switchCd }
+                .clickable { AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(toTag)) },
+            contentAlignment = Alignment.Center,
+        ) { Text(stringResource(R.string.lang_other), style = MaterialTheme.typography.labelLarge, color = Accent) }
         Canvas(Modifier.size(26.dp)) {
             val ring = size.minDimension * 0.38f
             repeat(12) {
                 val a = Math.toRadians(it * 30.0)
-                drawCircle(Line, 1.5.dp.toPx(), Offset(center.x + ring * cos(a).toFloat(), center.y + ring * sin(a).toFloat()))
+                drawCircle(line, 1.5.dp.toPx(), Offset(center.x + ring * cos(a).toFloat(), center.y + ring * sin(a).toFloat()))
             }
-            drawCircle(Line, 1.5.dp.toPx(), center)
+            drawCircle(line, 1.5.dp.toPx(), center)
         }
     }
 }
@@ -161,10 +173,11 @@ internal fun StatusCircle(state: Circle, number: String) {
 
 @Composable
 private fun CheckMark() {
+    val accent = Accent
     Canvas(Modifier.size(12.dp)) {
         val w = 1.5.dp.toPx()
-        drawLine(Accent, Offset(size.width * 0.1f, size.height * 0.55f), Offset(size.width * 0.4f, size.height * 0.85f), w, StrokeCap.Round)
-        drawLine(Accent, Offset(size.width * 0.4f, size.height * 0.85f), Offset(size.width * 0.92f, size.height * 0.2f), w, StrokeCap.Round)
+        drawLine(accent, Offset(size.width * 0.1f, size.height * 0.55f), Offset(size.width * 0.4f, size.height * 0.85f), w, StrokeCap.Round)
+        drawLine(accent, Offset(size.width * 0.4f, size.height * 0.85f), Offset(size.width * 0.92f, size.height * 0.2f), w, StrokeCap.Round)
     }
 }
 

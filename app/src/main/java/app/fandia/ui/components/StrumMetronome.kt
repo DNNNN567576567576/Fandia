@@ -100,6 +100,7 @@ fun rememberMetronome(startBpm: Int, beats: Int, slots: Int): MetronomeState {
     return state
 }
 
+@Composable
 fun Modifier.card(): Modifier {
     val shape = RoundedCornerShape(16.dp)
     return background(Card, shape).border(BorderStroke(1.dp, Line), shape)
@@ -142,18 +143,20 @@ private fun StepButton(label: String, onClick: () -> Unit) {
 @Composable
 private fun StrokeCell(c: Char, on: Boolean, modifier: Modifier) {
     val shape = CircleShape
+    val muted = Muted
+    val textC = TextColor
     Canvas(modifier.background(if (on) AccentSoft else Color.Transparent, shape).border(BorderStroke(1.dp, if (on) Accent else Line), shape)) {
         val mid = Offset(size.width / 2, size.height / 2)
         if (c == '.') {
-            drawCircle(Muted, size.minDimension * 0.07f, mid)
+            drawCircle(muted, size.minDimension * 0.07f, mid)
         } else {
             val h = size.minDimension * 0.22f // half the arrow's length; arrowhead wings are 0.5 of that
             val dir = if (c == 'D') 1f else -1f
             val sw = size.minDimension * 0.07f
             val tip = Offset(mid.x, mid.y + dir * h)
-            drawLine(TextColor, Offset(mid.x, mid.y - dir * h), tip, sw, StrokeCap.Round)
-            drawLine(TextColor, tip, Offset(mid.x - h * 0.6f, tip.y - dir * h * 0.6f), sw, StrokeCap.Round)
-            drawLine(TextColor, tip, Offset(mid.x + h * 0.6f, tip.y - dir * h * 0.6f), sw, StrokeCap.Round)
+            drawLine(textC, Offset(mid.x, mid.y - dir * h), tip, sw, StrokeCap.Round)
+            drawLine(textC, tip, Offset(mid.x - h * 0.6f, tip.y - dir * h * 0.6f), sw, StrokeCap.Round)
+            drawLine(textC, tip, Offset(mid.x + h * 0.6f, tip.y - dir * h * 0.6f), sw, StrokeCap.Round)
         }
     }
 }

@@ -39,6 +39,10 @@ fun ChordDiagram(name: String, frets: List<Int>, modifier: Modifier = Modifier, 
     // shortcut: assumes the fingered frets span at most 4 frets; widen the window if a chord ever needs more
     val base = if (frets.max() > 4) frets.filter { it > 0 }.min() else 1
     val bar = frets[0] > 0 && frets.all { it == frets[0] } // one finger across all strings
+    val lineC = Line
+    val gold = Gold
+    val textC = Text
+    val accent = Accent
     Canvas(modifier.semantics { contentDescription = desc }) {
         val left = 18.dp.toPx()
         val right = 4.dp.toPx()
@@ -49,11 +53,11 @@ fun ChordDiagram(name: String, frets: List<Int>, modifier: Modifier = Modifier, 
         val end = size.width - right
         fun y(s: Int) = pad + (2 - s) * gap // string 1 at the bottom, as the player sees it when holding the panduri
 
-        for (k in 1..4) drawLine(Line, Offset(left + k * cell, y(2) - ext), Offset(left + k * cell, y(0) + ext), 1.dp.toPx())
+        for (k in 1..4) drawLine(lineC, Offset(left + k * cell, y(2) - ext), Offset(left + k * cell, y(0) + ext), 1.dp.toPx())
         if (base == 1) {
-            drawLine(Gold, Offset(left, y(2) - ext), Offset(left, y(0) + ext), 3.dp.toPx())
+            drawLine(gold, Offset(left, y(2) - ext), Offset(left, y(0) + ext), 3.dp.toPx())
         } else {
-            drawLine(Line, Offset(left, y(2) - ext), Offset(left, y(0) + ext), 1.dp.toPx())
+            drawLine(lineC, Offset(left, y(2) - ext), Offset(left, y(0) + ext), 1.dp.toPx())
             val label = measurer.measure(base.toString(), numberStyle)
             drawText(label, topLeft = Offset(0f, y(1) - label.size.height / 2f))
         }
@@ -65,16 +69,16 @@ fun ChordDiagram(name: String, frets: List<Int>, modifier: Modifier = Modifier, 
                 moveTo(left, y(s))
                 for (i in 1..24) lineTo(left + (end - left) * i / 24, y(s) + amp * sin(PI * i / 24).toFloat())
             }
-            drawPath(path, Text, style = Stroke(1.5.dp.toPx(), cap = StrokeCap.Round))
+            drawPath(path, textC, style = Stroke(1.5.dp.toPx(), cap = StrokeCap.Round))
         }
 
         val r = min(cell, gap) * 0.28f
         if (bar) {
             val x = left + (frets[0] - base + 0.5f) * cell
             val w = r * 0.65f // slimmer than a dot so the bar reads as one finger, not a block
-            drawRoundRect(Accent, Offset(x - w, y(2) - w), Size(2 * w, y(0) - y(2) + 2 * w), CornerRadius(w))
+            drawRoundRect(accent, Offset(x - w, y(2) - w), Size(2 * w, y(0) - y(2) + 2 * w), CornerRadius(w))
         } else frets.forEachIndexed { s, f ->
-            if (f > 0) drawCircle(Accent, r, Offset(left + (f - base + 0.5f) * cell, y(s)))
+            if (f > 0) drawCircle(accent, r, Offset(left + (f - base + 0.5f) * cell, y(s)))
         }
     }
 }

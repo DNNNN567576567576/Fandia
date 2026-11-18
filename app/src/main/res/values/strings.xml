@@ -48,4 +48,6 @@
     <string name="learn_open_song">სიმღერის გახსნა</string>
     <string name="learn_done">მზადაა</string>
     <string name="learn_practised">გავიმეორე</string>
+    <string name="lang_other">EN</string>
+    <string name="lang_switch">ენის შეცვლა</string>
 </resources>

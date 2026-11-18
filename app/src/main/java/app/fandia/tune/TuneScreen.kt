@@ -70,8 +70,10 @@ import app.fandia.audio.Player
 import app.fandia.ui.theme.Accent
 import app.fandia.ui.theme.AccentSoft
 import app.fandia.ui.theme.Card
+import app.fandia.ui.theme.FandiaColors
 import app.fandia.ui.theme.Gold
 import app.fandia.ui.theme.Line
+import app.fandia.ui.theme.LocalFandiaColors
 import app.fandia.ui.theme.Muted
 import app.fandia.ui.theme.Text as TextColor
 import java.util.Locale
@@ -191,7 +193,8 @@ private fun ColumnScope.Reading(pitch: Pitch?, offset: Double?) {
     val inTune = offset != null && abs(offset) <= IN_TUNE_CENTS
     val needle by animateFloatAsState(offset?.toFloat() ?: 0f, tween(200), label = "needle")
     val needleColor = if (pitch == null) Line else Accent
-    Canvas(Modifier.padding(top = 24.dp).fillMaxWidth().height(150.dp)) { drawGauge(needle, needleColor) }
+    val colors = LocalFandiaColors.current
+    Canvas(Modifier.padding(top = 24.dp).fillMaxWidth().height(150.dp)) { drawGauge(needle, needleColor, colors) }
     Column(Modifier.weight(1f).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             pitch?.let { Instrument.noteName(it.midi) } ?: "—",
@@ -218,7 +221,7 @@ private fun ColumnScope.Reading(pitch: Pitch?, offset: Double?) {
     }
 }
 
-private fun DrawScope.drawGauge(cents: Float, needleColor: Color) {
+private fun DrawScope.drawGauge(cents: Float, needleColor: Color, colors: FandiaColors) {
     val center = Offset(size.width / 2, size.height - 8.dp.toPx())
     val radius = minOf(size.width / 2, center.y) - 4.dp.toPx()
     // -50..+50 cents spans the upper half circle, left to right.
@@ -228,7 +231,7 @@ private fun DrawScope.drawGauge(cents: Float, needleColor: Color) {
     }
     val zone = IN_TUNE_CENTS * 1.8f
     drawArc(
-        Accent, 270f - zone, 2 * zone, false,
+        colors.accent, 270f - zone, 2 * zone, false,
         topLeft = Offset(center.x - radius, center.y - radius), size = Size(2 * radius, 2 * radius),
         style = Stroke(6.dp.toPx(), cap = StrokeCap.Butt),
     )
@@ -237,7 +240,7 @@ private fun DrawScope.drawGauge(cents: Float, needleColor: Color) {
         val major = c % 25 == 0
         val d = dir(c.toFloat())
         drawLine(
-            if (c == 0) Gold else if (major) Muted else Line,
+            if (c == 0) colors.gold else if (major) colors.muted else colors.line,
             center + d * (inner - (if (major) 16.dp else 8.dp).toPx()), center + d * inner,
             strokeWidth = (if (major) 2.dp else 1.dp).toPx(),
         )
@@ -291,12 +294,14 @@ private fun Rosette(listening: Boolean) {
     } else {
         -1
     }
+    val line = Line
+    val accent = Accent
     Canvas(Modifier.size(36.dp)) {
         val ring = size.width / 2 - 3.dp.toPx()
-        drawCircle(Line, 3.dp.toPx(), center)
+        drawCircle(line, 3.dp.toPx(), center)
         for (i in 0 until 12) {
             val a = Math.toRadians(i * 30.0 - 90)
-            drawCircle(if (i == lit) Accent else Line, 2.dp.toPx(), center + Offset(cos(a).toFloat(), sin(a).toFloat()) * ring)
+            drawCircle(if (i == lit) accent else line, 2.dp.toPx(), center + Offset(cos(a).toFloat(), sin(a).toFloat()) * ring)
         }
     }
 }
