@@ -45,13 +45,13 @@ fun ChordDiagram(chord: Chord, modifier: Modifier = Modifier, vibe: (Int) -> Flo
         val cell = (size.width - left - right) / 4
         val gap = (size.height - 2 * pad) / 2
         val end = size.width - right
-        fun y(s: Int) = pad + s * gap
+        fun y(s: Int) = pad + (2 - s) * gap // string 1 at the bottom, as the player sees it when holding the panduri
 
-        for (k in 1..4) drawLine(Line, Offset(left + k * cell, y(0) - ext), Offset(left + k * cell, y(2) + ext), 1.dp.toPx())
+        for (k in 1..4) drawLine(Line, Offset(left + k * cell, y(2) - ext), Offset(left + k * cell, y(0) + ext), 1.dp.toPx())
         if (base == 1) {
-            drawLine(Gold, Offset(left, y(0) - ext), Offset(left, y(2) + ext), 3.dp.toPx())
+            drawLine(Gold, Offset(left, y(2) - ext), Offset(left, y(0) + ext), 3.dp.toPx())
         } else {
-            drawLine(Line, Offset(left, y(0) - ext), Offset(left, y(2) + ext), 1.dp.toPx())
+            drawLine(Line, Offset(left, y(2) - ext), Offset(left, y(0) + ext), 1.dp.toPx())
             val label = measurer.measure(base.toString(), numberStyle)
             drawText(label, topLeft = Offset(0f, y(1) - label.size.height / 2f))
         }

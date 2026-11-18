@@ -16,7 +16,7 @@ Principles:
 
 | Item | Value |
 |---|---|
-| Strings | 3 |
+| Strings | 3, numbered as the player holds the instrument: 1 = bottom, 2 = middle, 3 = top. Diagrams draw them the same way (string 3 on top). |
 | Default tuning | string 1 = E, string 2 = C#, string 3 = A (an A major triad) |
 | Reference | A = 440 Hz (A4) |
 | Octave of E and C# | **Assumed** E5 (659 Hz) and C#5 (554 Hz), so the open strings form a close A4–C#5–E5 triad. **To confirm:** read the E string's Hz in Pano Tuner (≈330 → below A, ≈659 → above A) |
@@ -162,7 +162,7 @@ Light theme: **open**. Derive it from the Walnut-and-Paper mockup with Amethyst 
 ### Motifs
 - **Three strings:**
   - The wordmark has three shortening gold lines under it.
-  - Chord diagrams are horizontal: string 1 on top, nut on the left in gold.
+  - Chord diagrams are horizontal, as seen when holding the panduri: string 3 on top, string 1 at the bottom, nut on the left in gold.
   - Progress bars are split into segments.
 - **Rosette:** the panduri soundhole (one hole ringed by 12) is the app icon and the logo mark. It can also serve as a loading or "listening" indicator in Tune, with the small holes lighting up in sequence.
 

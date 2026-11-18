@@ -60,7 +60,7 @@ fun ChordDetailScreen(id: String, onBack: () -> Unit) {
             Text(stringResource(R.string.not_checked_hint), style = MaterialTheme.typography.bodyLarge, color = Muted)
         }
         ChordDiagram(chord, Modifier.padding(vertical = 16.dp).fillMaxWidth().height(140.dp)) { vibration[it].value }
-        chord.frets.forEachIndexed { s, f ->
+        chord.frets.withIndex().reversed().forEach { (s, f) -> // listed top to bottom like the diagram: 3, 2, 1
             val open = Instrument.noteName(Instrument.tuning[s])
             Text(
                 if (f == 0) stringResource(R.string.string_line_open, s + 1, open)
