@@ -3,7 +3,6 @@ package app.fandia
 import app.fandia.audio.Instrument
 import app.fandia.audio.Synth
 import app.fandia.tune.Yin
-import app.fandia.tune.autoTarget
 import app.fandia.tune.offsetCents
 import app.fandia.tune.pitchOf
 import kotlin.math.PI
@@ -72,12 +71,5 @@ class M2Test {
         assertEquals(0.0, offsetCents(440.0, 69), 1e-9)
         var hz = 70.0
         while (hz < 1500) { assertTrue(offsetCents(hz, 73) in -600.0..600.0); hz *= 1.013 }
-    }
-
-    @Test
-    fun autoTargetString() {
-        assertEquals(1, autoTarget(587.33)) // D5: +100 from C#, -200 from E
-        assertEquals(1, autoTarget(523.25)) // C5: -100 from C#
-        assertEquals(0, autoTarget(349.23)) // F4: +100 from E
     }
 }

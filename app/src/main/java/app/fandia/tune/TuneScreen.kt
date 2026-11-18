@@ -87,7 +87,8 @@ fun TuneScreen() {
     var granted by remember { mutableStateOf(hasMic()) }
     var denied by remember { mutableStateOf(false) }
     var pitch by remember { mutableStateOf<Pitch?>(null) }
-    var selected by remember { mutableStateOf<Int?>(null) } // null = auto
+    // The player always picks the string: guessing it from pitch fails on an untuned instrument.
+    var selected by remember { mutableStateOf(0) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
         granted = it
         denied = !it
@@ -106,11 +107,10 @@ fun TuneScreen() {
         }
     }
 
-    val target = selected ?: pitch?.let { autoTarget(it.hz) }
     Column(Modifier.fillMaxSize().padding(20.dp)) {
         Text(stringResource(R.string.tab_tune), style = MaterialTheme.typography.displayLarge)
         if (granted) {
-            Reading(pitch, target?.let { t -> pitch?.let { offsetCents(it.hz, Instrument.tuning[t]) } })
+            Reading(pitch, pitch?.let { offsetCents(it.hz, Instrument.tuning[selected]) })
         } else {
             Column(Modifier.weight(1f).fillMaxWidth(), Arrangement.Center, Alignment.CenterHorizontally) {
                 Text(
@@ -137,8 +137,8 @@ fun TuneScreen() {
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Instrument.tuning.forEachIndexed { s, midi ->
-                StringButton(s, midi, s == target, s == selected, Modifier.weight(1f)) {
-                    selected = if (selected == s) null else s
+                StringButton(s, midi, s == selected, Modifier.weight(1f)) {
+                    selected = s
                     Player.playMidis(listOf(midi), 0)
                 }
             }
@@ -222,7 +222,7 @@ private fun DrawScope.drawGauge(cents: Float, needleColor: Color) {
 }
 
 @Composable
-private fun StringButton(index: Int, midi: Int, active: Boolean, manual: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun StringButton(index: Int, midi: Int, active: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
     Column(
         modifier
@@ -238,7 +238,6 @@ private fun StringButton(index: Int, midi: Int, active: Boolean, manual: Boolean
             style = MaterialTheme.typography.headlineMedium,
             color = if (active) Accent else TextColor,
         )
-        Box(Modifier.padding(top = 2.dp).size(4.dp).background(if (manual) Accent else Color.Transparent, CircleShape))
     }
 }
 

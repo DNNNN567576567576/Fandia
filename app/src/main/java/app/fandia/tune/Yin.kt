@@ -23,9 +23,6 @@ fun offsetCents(hz: Double, targetMidi: Int): Double {
     return c - 1200 * round(c / 1200)
 }
 
-/** Index of the open string closest to hz by [offsetCents]. */
-fun autoTarget(hz: Double): Int = Instrument.tuning.indices.minBy { abs(offsetCents(hz, Instrument.tuning[it])) }
-
 /** YIN pitch detection (de Cheveigné & Kawahara 2002) on one analysis window. */
 object Yin {
     private const val THRESHOLD = 0.15
