@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -35,6 +36,9 @@ import app.fandia.audio.Instrument
 import app.fandia.audio.Player
 import app.fandia.audio.Synth
 import app.fandia.content.Content
+import app.fandia.songs.normChord
+import app.fandia.songs.practicePairs
+import app.fandia.tune.TuningChip
 import app.fandia.ui.theme.Line
 import app.fandia.ui.theme.Muted
 import app.fandia.ui.theme.Text as TextColor
@@ -42,9 +46,13 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Composable
-fun ChordDetailScreen(id: String, onBack: () -> Unit) {
+fun ChordDetailScreen(id: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
     val context = LocalContext.current
     val chord = remember(id) { Content.chords(context).first { it.id == id } }
+    val pairs = remember(id) {
+        val all = Content.chords(context)
+        practicePairs(Content.songs(context), normChord(chord.name)).mapNotNull { n -> all.firstOrNull { normChord(it.name) == n } }.take(3)
+    }
     val vibration = remember { List(3) { Animatable(1f) } }
     val scope = rememberCoroutineScope()
     fun play(gapMs: Int) {
@@ -79,6 +87,12 @@ fun ChordDetailScreen(id: String, onBack: () -> Unit) {
             chord.shapes.drop(1).forEach { shape ->
                 ChordDiagram(chord.name, shape, Modifier.padding(top = 12.dp).fillMaxWidth().height(90.dp).clickable { Player.play(shape, Synth.STRUM_MS) })
                 StringLines(shape)
+            }
+        }
+        if (pairs.isNotEmpty()) {
+            Text(stringResource(R.string.often_with), Modifier.padding(top = 28.dp), style = MaterialTheme.typography.bodyLarge, color = Muted)
+            Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                pairs.forEach { TuningChip(it.name, false, Modifier.width(72.dp)) { onOpen(it.id) } }
             }
         }
         Spacer(Modifier.height(20.dp))

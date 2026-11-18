@@ -1,0 +1,23 @@
+{
+ "id": "mokhevis-qalo-tinao",
+ "title": {
+  "ka": "მოხევის ქალო თინაო",
+  "en": "Mokhevis Qalo Tinao"
+ },
+ "meter": "2/4",
+ "bpm": 92,
+ "pattern": "DUDU",
+ "lines": [
+  "[G]მოხევის [C]ქალო [G]თი[C]ნა[G]ო,",
+  "[G]მოხევის [C]ქალო [G]თი[C]ნა[G]ო,",
+  "[Em]რად გაბე[Am]რებენ [G]ში[D]ნა[Em]ო,",
+  "[Em]რად გაბე[Am]რებენ [G]ში[D]ნა[Em]ო.",
+  "",
+  "[G]შენი ტოლები გათხოვდნენ,",
+  "[G]შენი ტოლები გათხოვდნენ,",
+  "[Em]შენ რაღამ დაგარჩინაო,",
+  "[Em]შენ რაღამ დაგარჩინაო."
+ ],
+ "source": "Lyrics+chords: https://akordebi.ge/chord/mokhevis_qalo_tinao (guitar chart; video https://www.youtube.com/watch?v=nthzfuvqzJw)",
+ "notes": "Georgian folk song (Mokhevian) per chart; I could NOT verify authorship/folk status independently. Chart original key C (C, F, Am, Dm, G); TRANSPOSED +7 semitones to G (G, C, Em, Am, D). Chart gives chords for verse 1 only; verse 2 chords at line starts copied from verse 1 lines (my assumption, not in source). Strum hint from chart: bass, down, up, down, up. Meter/bpm are my guess."
+}

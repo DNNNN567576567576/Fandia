@@ -22,24 +22,8 @@ object Player {
         job?.cancel()
         job = scope.launch {
             val pcm = Synth.chord(midis, gapMs)
-            // shortcut: one static AudioTrack per sound; switch to a streaming mixer when the metronome lands (M3)
-            val next = AudioTrack.Builder()
-                .setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setUsage(AudioAttributes.USAGE_MEDIA)
-                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                        .build(),
-                )
-                .setAudioFormat(
-                    AudioFormat.Builder()
-                        .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                        .setSampleRate(Synth.SAMPLE_RATE)
-                        .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
-                        .build(),
-                )
-                .setBufferSizeInBytes(pcm.size * 2)
-                .setTransferMode(AudioTrack.MODE_STATIC)
-                .build()
+            // shortcut: one static AudioTrack per chord; the metronome has its own track, so the two do not interfere
+            val next = staticTrack(pcm)
             synchronized(this@Player) {
                 if (!isActive) return@synchronized next.release()
                 track?.run { stop(); release() }
@@ -50,3 +34,21 @@ object Player {
         }
     }
 }
+
+internal fun staticTrack(pcm: ShortArray): AudioTrack = AudioTrack.Builder()
+    .setAudioAttributes(
+        AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_MEDIA)
+            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+            .build(),
+    )
+    .setAudioFormat(
+        AudioFormat.Builder()
+            .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+            .setSampleRate(Synth.SAMPLE_RATE)
+            .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+            .build(),
+    )
+    .setBufferSizeInBytes(pcm.size * 2)
+    .setTransferMode(AudioTrack.MODE_STATIC)
+    .build()

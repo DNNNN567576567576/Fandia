@@ -1,0 +1,29 @@
+{
+ "id": "diatso",
+ "title": {
+  "ka": "დიაცო (შენამ ვინ გკითხავს)",
+  "en": "Diatso (Shenam vin gkitkhavs)"
+ },
+ "meter": "2/4",
+ "bpm": 96,
+ "pattern": "DUDU",
+ "lines": [
+  "[G]რა რა რა, რი რა, რი რა რო,",
+  "რა რა რა, რი რა, [Am]რი რა რო.",
+  "[G]რა რა რა, რი რა, რი რა რო,",
+  "რა რა რა, რი რა, [Am]რი რა რო.",
+  "",
+  "[Am]შენამ ვინ გკითხავს დიაცო,",
+  "თოფისასა და ხმლისასა?",
+  "[G]შენ უნდა ეჯდე აკავანს,",
+  "ან უნდა ქსოვდე [Am]წინდასა!",
+  "",
+  "[Am]სტუმარ უნდაურ დიაცი,",
+  "ქაჩუს მთაზედამც დარჩება,",
+  "[G]ხელსჯოხით ზურგზე აკავან,",
+  "მშველელიმც ნურვინ [Am]დახვდება!",
+  ""
+ ],
+ "source": "Lyrics+chords: https://akordebi.ge/resource/fanduri_chord/diatso (panduri chart, uploader Bugha; right hand: down up down up)",
+ "notes": "Traditional Georgian (Khevsur/Pshav-style) folk song per chart; I could NOT independently confirm provenance. Original key = Am, G; NOT transposed. Panduri-specific chart. Meter/bpm are my guess; chart gives only DUDU strum. First 3 stanzas plus refrain line included."
+}

@@ -1,0 +1,23 @@
+{
+ "id": "shkmeris-mta",
+ "title": {
+  "ka": "შქმერის მთა",
+  "en": "Shkmeris Mta"
+ },
+ "meter": "4/4",
+ "bpm": 80,
+ "pattern": "D.DUD.DU",
+ "lines": [
+  "[Em]შქმერის მთა გა[C]მო[D]ვია[Em]რე",
+  "დავჯექი ვე[C]ღარ [D]ვია[Em]რე",
+  "[Am]შენ ჩემი თავი მოგი[Em]კვდეს",
+  "ლამაზო და წე[G]რილი და[C]გი[D]გვიან[Em]მე",
+  "",
+  "[Em]ვაი რა ძნ[C]ელი ყო[D]ფი[Em]ლა ცხენის სიკვდი[C]ლი [D]მთაზე[Em]და",
+  "[Am]უნაგირის ზურგზე მოგ[Em]დება",
+  "ჰარალო და [G]ჭინჭრის ღე[C]ლეში [D]დაშვე[Em]ბა",
+  "[Em]შქმერსა და [C]ბაჯი[D]ხევს შუა[Em]"
+ ],
+ "source": "Lyrics+chords: https://akordebi.ge/resource/fanduri_chord/shqmeris_mta (panduri chart; video https://www.youtube.com/watch?v=V8LKx74fwmM)",
+ "notes": "Georgian folk song per chart; folk status NOT independently verified. Chart original key Am (Am, F, G, Dm, C); TRANSPOSED +7 semitones to Em (Em, C, D, Am, G). Chart chord placement is sloppy in places (copied as-is, some lines lack chords). Chart strum hint: down down up down up. Meter/bpm are my guess. Only first part of lyrics included."
+}

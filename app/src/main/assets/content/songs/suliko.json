@@ -1,0 +1,31 @@
+{
+ "id": "suliko",
+ "title": {
+  "ka": "სულიკო",
+  "en": "Suliko"
+ },
+ "meter": "3/4",
+ "bpm": 84,
+ "pattern": "D.DUDU",
+ "lines": [
+  "[A]საყვარლის საფლავს ვეძებდი",
+  "[E7]ვერ ვნახე დაკარგული[A]ყო",
+  "",
+  "[D]გულამოსკვნილი ვ[E7]ტიროდი",
+  "[D]სადა ხარ ჩე[E7]მო სული[A]კო",
+  "",
+  "[A]ეკალში ვარდი შევნიშნე",
+  "[E7]ობლად რომ ამოსული[A]ყო",
+  "",
+  "[D]გულის ფანცქალით ვ[E7]კითხავდი",
+  "[D]შენ ხომ არა [E7]ხარ სული[A]კო",
+  "",
+  "[A]სულ განაბული ბულბული",
+  "[E7]ფოთლებში მიმალული[A]ყო",
+  "",
+  "[D]მივეხმატკბილე [E7]ჩიტუნას",
+  "[D]შენ ხომ არა [E7]ხარ სული[A]კო"
+ ],
+ "source": "Lyrics+chords: https://akordebi.ge/chord/suliko-akaki_wereteli (guitar chart, uploader Bela Zurabishvili; video lesson https://www.youtube.com/watch?v=TLJt9FGJkV0)",
+ "notes": "Poem Akaki Tsereteli (d.1915); music attributed to Varinka Tsereteli (d. [unverified], before 1955). Chart original key G (G, C, D7); TRANSPOSED +2 semitones to A (A, D, E7). Chart marks each refrain line 2 as x2; markers stripped, repeat it when singing. Chart is a guitar chart (strum hint \"bass 3, 2/1, 3\"). Meter/bpm/pattern are my choice, not from source. Only first 3 of 4 verses included."
+}

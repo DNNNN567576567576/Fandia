@@ -35,6 +35,7 @@ import androidx.navigation.compose.rememberNavController
 import app.fandia.chords.ChordDetailScreen
 import app.fandia.chords.ChordsScreen
 import app.fandia.learn.LearnScreen
+import app.fandia.songs.SongScreen
 import app.fandia.songs.SongsScreen
 import app.fandia.tune.TuneScreen
 import app.fandia.ui.theme.AccentSoft
@@ -105,8 +106,9 @@ private fun FandiaApp() {
         NavHost(nav, startDestination = Tab.Learn.route, modifier = Modifier.padding(pad)) {
             composable(Tab.Learn.route) { LearnScreen() }
             composable(Tab.Chords.route) { ChordsScreen { nav.navigate("chords/$it") } }
-            composable("chords/{id}") { ChordDetailScreen(it.arguments!!.getString("id")!!) { nav.popBackStack() } }
-            composable(Tab.Songs.route) { SongsScreen() }
+            composable("chords/{id}") { ChordDetailScreen(it.arguments!!.getString("id")!!, { nav.popBackStack() }) { id -> nav.navigate("chords/$id") } }
+            composable(Tab.Songs.route) { SongsScreen { nav.navigate("songs/$it") } }
+            composable("songs/{id}") { SongScreen(it.arguments!!.getString("id")!!) { nav.popBackStack() } }
             composable(Tab.Tune.route) { TuneScreen() }
         }
     }

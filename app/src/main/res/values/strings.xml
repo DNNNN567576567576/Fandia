@@ -28,4 +28,10 @@
     <string name="tuning_folk">ხალხური</string>
     <string name="tuning_folk2">ხალხური 2</string>
     <string name="tune_listening">ისმენს…</string>
+    <string name="songs_empty">სიმღერები მალე დაემატება</string>
+    <string name="song_info">%1$s · %2$s · %3$d bpm</string>
+    <string name="metronome_start">მეტრონომის ჩართვა</string>
+    <string name="metronome_stop">მეტრონომის გაჩერება</string>
+    <string name="autoscroll">ავტოსკროლი</string>
+    <string name="often_with">ხშირად ერთად</string>
 </resources>

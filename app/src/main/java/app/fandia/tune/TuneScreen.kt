@@ -239,7 +239,7 @@ private fun DrawScope.drawGauge(cents: Float, needleColor: Color) {
 }
 
 @Composable
-private fun TuningChip(label: String, active: Boolean, modifier: Modifier, onClick: () -> Unit) {
+internal fun TuningChip(label: String, active: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(12.dp)
     Box(
         modifier

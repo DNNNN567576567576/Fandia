@@ -1,0 +1,10 @@
+{
+  "id": "fixture",
+  "title": { "ka": "ტესტი", "en": "Test" },
+  "meter": "3/4",
+  "bpm": 84,
+  "pattern": "D.DUDU",
+  "lines": ["[A]la la [D]la", "", "[E]la [A]la"],
+  "source": "test",
+  "notes": ""
+}

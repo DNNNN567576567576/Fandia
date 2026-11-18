@@ -28,4 +28,10 @@
     <string name="tuning_folk">Folk</string>
     <string name="tuning_folk2">Folk 2</string>
     <string name="tune_listening">Listening…</string>
+    <string name="songs_empty">Songs are coming soon</string>
+    <string name="song_info">%1$s · %2$s · %3$d bpm</string>
+    <string name="metronome_start">Start metronome</string>
+    <string name="metronome_stop">Stop metronome</string>
+    <string name="autoscroll">Auto-scroll</string>
+    <string name="often_with">Often played with</string>
 </resources>
