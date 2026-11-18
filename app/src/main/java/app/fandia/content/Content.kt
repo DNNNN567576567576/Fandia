@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 @Serializable
-data class Chord(val id: String, val name: String, val frets: List<Int>, val verified: Boolean)
+data class Chord(val id: String, val name: String, val shapes: List<List<Int>>, val verified: Boolean)
 
 object Content {
     private var chords: List<Chord>? = null

@@ -10,6 +10,7 @@
     <string name="not_checked_hint">შეუმოწმებელი — შეამოწმე ფანდურზე</string>
     <string name="strum">დაკვრა</string>
     <string name="one_by_one">თითო სიმი</string>
+    <string name="another_way">სხვა ვარიანტი</string>
     <string name="back">უკან</string>
     <string name="diagram_fret">სიმი %1$d, ლადი %2$d</string>
     <string name="diagram_open">სიმი %1$d, ღია</string>

@@ -4,7 +4,9 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -15,7 +17,6 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import app.fandia.R
-import app.fandia.content.Chord
 import app.fandia.ui.theme.Accent
 import app.fandia.ui.theme.Gold
 import app.fandia.ui.theme.Line
@@ -29,14 +30,15 @@ private const val VIBRATION_CYCLES = 6
 
 /** [vibe] gives each string's animation progress 0..1 (1 = at rest); the string wobbles while it runs. */
 @Composable
-fun ChordDiagram(chord: Chord, modifier: Modifier = Modifier, vibe: (Int) -> Float = { 1f }) {
+fun ChordDiagram(name: String, frets: List<Int>, modifier: Modifier = Modifier, vibe: (Int) -> Float = { 1f }) {
     val measurer = rememberTextMeasurer()
     val numberStyle = MaterialTheme.typography.labelLarge.copy(color = Muted)
-    val desc = chord.name + ": " + chord.frets.mapIndexed { i, f ->
+    val desc = name + ": " + frets.mapIndexed { i, f ->
         if (f == 0) stringResource(R.string.diagram_open, i + 1) else stringResource(R.string.diagram_fret, i + 1, f)
     }.joinToString(", ")
     // shortcut: assumes the fingered frets span at most 4 frets; widen the window if a chord ever needs more
-    val base = if (chord.frets.max() > 4) chord.frets.filter { it > 0 }.min() else 1
+    val base = if (frets.max() > 4) frets.filter { it > 0 }.min() else 1
+    val bar = frets[0] > 0 && frets.all { it == frets[0] } // one finger across all strings
     Canvas(modifier.semantics { contentDescription = desc }) {
         val left = 18.dp.toPx()
         val right = 4.dp.toPx()
@@ -67,7 +69,11 @@ fun ChordDiagram(chord: Chord, modifier: Modifier = Modifier, vibe: (Int) -> Flo
         }
 
         val r = min(cell, gap) * 0.28f
-        chord.frets.forEachIndexed { s, f ->
+        if (bar) {
+            val x = left + (frets[0] - base + 0.5f) * cell
+            val w = r * 0.65f // slimmer than a dot so the bar reads as one finger, not a block
+            drawRoundRect(Accent, Offset(x - w, y(2) - w), Size(2 * w, y(0) - y(2) + 2 * w), CornerRadius(w))
+        } else frets.forEachIndexed { s, f ->
             if (f > 0) drawCircle(Accent, r, Offset(left + (f - base + 0.5f) * cell, y(s)))
         }
     }

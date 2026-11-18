@@ -27,7 +27,7 @@ fun offsetCents(hz: Double, targetMidi: Int): Double {
 object Yin {
     private const val THRESHOLD = 0.15
     private const val SILENCE_RMS = 0.005
-    private const val MIN_HZ = 180.0 // panduri strings never sit below ~A3; ignores room hum
+    private const val MIN_HZ = 150.0 // a detuned A3 bass can sit near 185 Hz; still ignores mains hum at 50/60/100/120 Hz
     private const val MAX_HZ = 1500.0
 
     /** Frequency in Hz, or null when the window is silent or has no clear pitch. */

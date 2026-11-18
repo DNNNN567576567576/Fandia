@@ -94,7 +94,7 @@ private fun ChordCard(chord: Chord, onOpen: (String) -> Unit) {
             Box(
                 Modifier
                     .size(44.dp)
-                    .clickable(onClickLabel = stringResource(R.string.strum)) { Player.play(chord.frets, Synth.STRUM_MS) },
+                    .clickable(onClickLabel = stringResource(R.string.strum)) { Player.play(chord.shapes[0], Synth.STRUM_MS) },
                 contentAlignment = Alignment.Center,
             ) {
                 if (chord.verified) {
@@ -105,6 +105,6 @@ private fun ChordCard(chord: Chord, onOpen: (String) -> Unit) {
             }
         }
         Spacer(Modifier.height(4.dp))
-        ChordDiagram(chord, Modifier.fillMaxWidth().height(56.dp).padding(end = 8.dp))
+        ChordDiagram(chord.name, chord.shapes[0], Modifier.fillMaxWidth().height(56.dp).padding(end = 8.dp))
     }
 }

@@ -10,6 +10,7 @@
     <string name="not_checked_hint">Not checked — try it on your panduri</string>
     <string name="strum">Strum</string>
     <string name="one_by_one">One by one</string>
+    <string name="another_way">Another way</string>
     <string name="back">Back</string>
     <string name="diagram_fret">string %1$d fret %2$d</string>
     <string name="diagram_open">string %1$d open</string>

@@ -3,8 +3,8 @@ package app.fandia.audio
 import kotlin.math.pow
 
 object Instrument {
-    // shortcut: octave of E and C# assumed (A4 confirmed at 440 Hz); confirm with the user's tuner reading
-    val tuning = intArrayOf(76, 73, 69) // strings 1..3 = E5, C#5, A4
+    // string 1 is the bottom/highest string and string 3 the top/bass string, as the panduri is held
+    val tuning = intArrayOf(64, 61, 57) // strings 1..3 = E4, C#4, A3
 
     private val names = arrayOf("C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B")
 

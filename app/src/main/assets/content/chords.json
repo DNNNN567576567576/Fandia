@@ -1,9 +1,10 @@
 [
-  { "id": "a", "name": "A", "frets": [0, 0, 0], "verified": true },
-  { "id": "d", "name": "D", "frets": [2, 1, 0], "verified": false },
-  { "id": "e7", "name": "E7", "frets": [0, 1, 2], "verified": false },
-  { "id": "fsm", "name": "F♯m", "frets": [2, 0, 0], "verified": false },
-  { "id": "bm", "name": "Bm", "frets": [2, 1, 2], "verified": false },
-  { "id": "csm", "name": "C♯m", "frets": [0, 0, 4], "verified": false },
-  { "id": "g", "name": "G", "frets": [3, 1, 2], "verified": false }
+  { "id": "a", "name": "A", "shapes": [[0, 0, 0]], "verified": true },
+  { "id": "d", "name": "D", "shapes": [[5, 5, 5], [2, 1, 0]], "verified": false },
+  { "id": "e", "name": "E", "shapes": [[7, 7, 7], [4, 3, 2]], "verified": false },
+  { "id": "e7", "name": "E7", "shapes": [[0, 1, 2]], "verified": false },
+  { "id": "fsm", "name": "F♯m", "shapes": [[2, 0, 0]], "verified": false },
+  { "id": "bm", "name": "Bm", "shapes": [[2, 1, 2]], "verified": false },
+  { "id": "csm", "name": "C♯m", "shapes": [[0, 0, 4]], "verified": false },
+  { "id": "g", "name": "G", "shapes": [[10, 10, 10], [3, 1, 2]], "verified": false }
 ]

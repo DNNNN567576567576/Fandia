@@ -19,7 +19,8 @@ Principles:
 | Strings | 3, numbered as the player holds the instrument: 1 = bottom, 2 = middle, 3 = top. Diagrams draw them the same way (string 3 on top). |
 | Default tuning | string 1 = E, string 2 = C#, string 3 = A (an A major triad) |
 | Reference | A = 440 Hz (A4) |
-| Octave of E and C# | **Assumed** E5 (659 Hz) and C#5 (554 Hz), so the open strings form a close A4–C#5–E5 triad. **To confirm:** read the E string's Hz in Pano Tuner (≈330 → below A, ≈659 → above A) |
+| Pitches | A3 (220 Hz, string 3, bass) – C#4 (277 Hz) – E4 (330 Hz, string 1, highest). From the user's tuner readings (C#4 273 Hz, ~230 Hz on the A string) and Georgian sources naming string III the bass (ბანი). |
+| Sources | "Classic three-string, from below E–C#–A" ([hangebi.ge](https://www.hangebi.ge/geo/panduri.html), [dzeglebi.ge](https://www.dzeglebi.ge/statiebi/xelovneba/fanduri.html)); folk tuning G–A–C ([polyphony.ge](https://polyphony.ge/en/georgia/georgian-traditional-music/musical-instruments/)). Chromatic frets date from K. Vashakidze, 1934. Three equal nylon strings: ლარი, ძალი, ალკა. Tune by ear with the 12th-fret octave. |
 | Frets | ~16, chromatic (1 fret = 1 semitone); diagrams show frets 0–7 |
 
 Notes are stored as MIDI numbers, so tuning is just three numbers and can become a setting later.
@@ -71,10 +72,11 @@ Bundled JSON in `app/src/main/assets/content/`. Adding a song means editing data
 
 ```jsonc
 // chords.json
-{ "id": "a", "name": "A", "frets": [0, 0, 0], "verified": true }
-// frets: string 1..3; 0 = open. Finger numbers are added once the user has verified the shapes.
-// Starter set (M1), worked out from the tuning, unverified except A:
-// A [0,0,0] · D [2,1,0] · E7 [0,1,2] · F♯m [2,0,0] · Bm [2,1,2] · C♯m [0,0,4] · G [3,1,2]
+{ "id": "d", "name": "D", "shapes": [[5, 5, 5], [2, 1, 0]], "verified": false }
+// shapes: fret triples for strings 1..3 (0 = open); the first is the main shape, the rest are shown as "another way".
+// An all-equal shape is the traditional one-finger chord across all strings (hangebi.ge method): D 5, E 7, G 10.
+// Starter set, unverified except A:
+// A [0,0,0] · D [5,5,5] / [2,1,0] · E [7,7,7] / [4,3,2] · E7 [0,1,2] · F♯m [2,0,0] · Bm [2,1,2] · C♯m [0,0,4] · G [10,10,10] / [3,1,2]
 
 // patterns.json
 { "id": "basic-68", "meter": "6/8", "bpm": 72, "strokes": "D.DDUD" }
@@ -207,7 +209,7 @@ Each milestone ends with a working app on the user's phone.
 | M5 | English toggle, light theme, polish |
 
 ## 9. Open items
-1. Octave of E and C# (E string's Hz reading).
-2. Exact fret count (photo suggests ~16).
+1. Confirm A3–C#4–E4 with the tuner once the panduri is tuned.
+2. Exact fret count (photo suggests ~16, chromatic).
 3. Core chord shapes for E–C#–A tuning (user to verify).
 4. Final song list and their chords.

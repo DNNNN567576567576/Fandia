@@ -15,8 +15,8 @@ class M1Test {
     fun midiMath() {
         assertEquals(440.0, Instrument.hz(69), 1e-9)
         assertEquals(880.0, Instrument.hz(81), 1e-9)
-        assertEquals(78, Instrument.midi(0, 2)) // string 1 fret 2 = F#5
-        assertEquals("F♯", Instrument.noteName(78))
+        assertEquals(66, Instrument.midi(0, 2)) // string 1 fret 2 = F#4
+        assertEquals("F♯", Instrument.noteName(66))
     }
 
     @Test
@@ -41,7 +41,11 @@ class M1Test {
     @Test
     fun chordsJson() {
         val chords = Content.parseChords(File("src/main/assets/content/chords.json").readText())
-        assertEquals(7, chords.size)
-        chords.forEach { c -> assertTrue(c.id, c.frets.size == 3 && c.frets.all { it in 0..12 }) }
+        assertEquals(8, chords.size)
+        assertEquals(chords.size, chords.map { it.id }.toSet().size)
+        chords.forEach { c ->
+            assertTrue(c.id, c.shapes.isNotEmpty())
+            c.shapes.forEach { assertTrue(c.id, it.size == 3 && it.all { f -> f in 0..12 }) }
+        }
     }
 }
