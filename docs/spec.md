@@ -211,7 +211,7 @@ Each milestone ends with a working app on the user's phone.
 | M5 | English toggle, light theme, polish |
 
 ## 9. Open items
-1. Confirm A3–C#4–E4 with the tuner once the panduri is tuned.
+1. ~~Confirm the tuning~~ Done 2026-11-18: the user tuned to classical E4–C#4–A3 with the app and it sounds right.
 2. Exact fret count (photo suggests ~16, chromatic).
 3. Core chord shapes for E–C#–A tuning (user to verify).
 4. Final song list and their chords.
