@@ -15,8 +15,8 @@ class M1Test {
     fun midiMath() {
         assertEquals(440.0, Instrument.hz(69), 1e-9)
         assertEquals(880.0, Instrument.hz(81), 1e-9)
-        assertEquals(66, Instrument.midi(0, 2)) // string 1 fret 2 = F#4
-        assertEquals("F♯", Instrument.noteName(66))
+        assertEquals(54, Instrument.midi(0, 2)) // string 1 fret 2 = F#3
+        assertEquals("F♯", Instrument.noteName(54))
     }
 
     @Test

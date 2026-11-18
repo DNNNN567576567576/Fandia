@@ -38,7 +38,7 @@ class M2Test {
 
     @Test
     fun pluckedNotes() {
-        for (midi in intArrayOf(57, 61, 64, 69, 73, 76)) {
+        for (midi in intArrayOf(52, 57, 61, 64, 69, 73, 76)) {
             val x = Synth.note(midi).copyOfRange(rate / 10, rate / 10 + 4096)
             val c = cents(Yin.detect(x, rate)!!, Instrument.hz(midi))
             println("pluck $midi: $c cents")

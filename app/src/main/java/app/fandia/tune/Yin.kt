@@ -24,7 +24,7 @@ fun offsetCents(hz: Double, targetMidi: Int): Double = 1200 * log2(hz / Instrume
 object Yin {
     private const val THRESHOLD = 0.15
     private const val SILENCE_RMS = 0.005
-    private const val MIN_HZ = 150.0 // a detuned A3 bass can sit near 185 Hz; still ignores mains hum at 50/60/100/120 Hz
+    private const val MIN_HZ = 130.0 // lowest string is E3 (165 Hz) and may be detuned below it; still ignores mains hum at 50/60/100/120 Hz
     private const val MAX_HZ = 1500.0
 
     /** Frequency in Hz, or null when the window is silent or has no clear pitch. */
