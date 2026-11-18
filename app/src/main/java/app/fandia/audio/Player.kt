@@ -16,8 +16,9 @@ object Player {
     private var track: AudioTrack? = null
 
     /** Plays the chord low string (3) to high (1); [gapMs] apart. */
-    fun play(frets: List<Int>, gapMs: Int) {
-        val midis = (2 downTo 0).map { Instrument.midi(it, frets[it]) }
+    fun play(frets: List<Int>, gapMs: Int) = playMidis((2 downTo 0).map { Instrument.midi(it, frets[it]) }, gapMs)
+
+    fun playMidis(midis: List<Int>, gapMs: Int) {
         job?.cancel()
         job = scope.launch {
             val pcm = Synth.chord(midis, gapMs)

@@ -15,4 +15,10 @@
     <string name="diagram_open">სიმი %1$d, ღია</string>
     <string name="string_line_fret">%1$d · %2$s → %3$s (%4$d)</string>
     <string name="string_line_open">%1$d · %2$s (ღია)</string>
+    <string name="tune_mic_needed">მიკროფონი საჭიროა აწყობისთვის</string>
+    <string name="tune_allow">ნებართვის მიცემა</string>
+    <string name="tune_in_tune">აწყობილია</string>
+    <string name="tune_cents">%1$+d ცენტი</string>
+    <string name="tune_string">სიმი %1$d</string>
+    <string name="tune_listening">ისმენს…</string>
 </resources>
