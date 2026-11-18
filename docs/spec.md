@@ -74,9 +74,11 @@ Bundled JSON in `app/src/main/assets/content/`. Adding a song means editing data
 // chords.json
 { "id": "d", "name": "D", "shapes": [[5, 5, 5], [2, 1, 0]], "verified": false }
 // shapes: fret triples for strings 1..3 (0 = open); the first is the main shape, the rest are shown as "another way".
-// An all-equal shape is the traditional one-finger chord across all strings (hangebi.ge method): D 5, E 7, G 10.
-// Starter set, unverified except A:
-// A [0,0,0] · D [5,5,5] / [2,1,0] · E [7,7,7] / [4,3,2] · E7 [0,1,2] · F♯m [2,0,0] · Bm [2,1,2] · C♯m [0,0,4] · G [10,10,10] / [3,1,2]
+// Shapes follow the hangebi.ge chord charts (https://www.hangebi.ge/geo/panduri_chords.html), which draw A on top and E at the bottom:
+//   major = one finger across all strings at the root's fret on the A string (B 2, C 3, D 5, E 7, F 8, G 10, A 12);
+//   minor = the same with the middle string one fret lower (e.g. Bm [2,1,2]);
+//   plus the chart's other inversions and its "frequently used" shapes (D [2,1,0], G [3,1,2], Dm [1,1,0]).
+// Chords taken from the charts count as verified; E7 [0,1,2] is not on the site and stays unverified.
 
 // patterns.json
 { "id": "basic-68", "meter": "6/8", "bpm": 72, "strokes": "D.DDUD" }

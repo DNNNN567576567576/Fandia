@@ -41,7 +41,7 @@ class M1Test {
     @Test
     fun chordsJson() {
         val chords = Content.parseChords(File("src/main/assets/content/chords.json").readText())
-        assertEquals(8, chords.size)
+        assertEquals(12, chords.size)
         assertEquals(chords.size, chords.map { it.id }.toSet().size)
         chords.forEach { c ->
             assertTrue(c.id, c.shapes.isNotEmpty())

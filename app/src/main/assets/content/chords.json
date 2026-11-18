@@ -1,10 +1,14 @@
 [
   { "id": "a", "name": "A", "shapes": [[0, 0, 0]], "verified": true },
-  { "id": "d", "name": "D", "shapes": [[5, 5, 5], [2, 1, 0]], "verified": false },
-  { "id": "e", "name": "E", "shapes": [[7, 7, 7], [4, 3, 2]], "verified": false },
+  { "id": "d", "name": "D", "shapes": [[5, 5, 5], [2, 1, 0]], "verified": true },
+  { "id": "e", "name": "E", "shapes": [[7, 7, 7], [12, 10, 11]], "verified": true },
   { "id": "e7", "name": "E7", "shapes": [[0, 1, 2]], "verified": false },
-  { "id": "fsm", "name": "F♯m", "shapes": [[2, 0, 0]], "verified": false },
-  { "id": "bm", "name": "Bm", "shapes": [[2, 1, 2]], "verified": false },
-  { "id": "csm", "name": "C♯m", "shapes": [[0, 0, 4]], "verified": false },
-  { "id": "g", "name": "G", "shapes": [[10, 10, 10], [3, 1, 2]], "verified": false }
+  { "id": "fsm", "name": "F♯m", "shapes": [[9, 8, 9], [2, 0, 0]], "verified": true },
+  { "id": "bm", "name": "Bm", "shapes": [[2, 1, 2]], "verified": true },
+  { "id": "csm", "name": "C♯m", "shapes": [[4, 3, 4]], "verified": true },
+  { "id": "g", "name": "G", "shapes": [[10, 10, 10], [3, 1, 2]], "verified": true },
+  { "id": "c", "name": "C", "shapes": [[3, 3, 3], [8, 6, 7]], "verified": true },
+  { "id": "dm", "name": "Dm", "shapes": [[5, 4, 5], [1, 1, 0]], "verified": true },
+  { "id": "em", "name": "Em", "shapes": [[7, 6, 7]], "verified": true },
+  { "id": "am", "name": "Am", "shapes": [[12, 11, 12]], "verified": true }
 ]
