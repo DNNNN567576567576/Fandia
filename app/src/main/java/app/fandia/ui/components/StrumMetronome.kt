@@ -75,7 +75,10 @@ fun rememberMetronome(startBpm: Int, beats: Int, slots: Int): MetronomeState {
     }
     // Restarts on every bpm change; the finally block also covers leaving the screen.
     LaunchedEffect(state.running, state.bpm) {
-        if (!state.running) return@LaunchedEffect
+        if (!state.running) {
+            state.bar = 0 // a fresh start begins on the first chord; a tempo change mid-run keeps the count
+            return@LaunchedEffect
+        }
         try {
             if (!metro.start(state.bpm, beats)) {
                 state.running = false
@@ -83,7 +86,6 @@ fun rememberMetronome(startBpm: Int, beats: Int, slots: Int): MetronomeState {
             }
             val perSlot = metro.framesPerBar / slots.toFloat()
             var last = 0
-            state.bar = 0
             while (true) {
                 withFrameNanos {
                     val pos = metro.position()

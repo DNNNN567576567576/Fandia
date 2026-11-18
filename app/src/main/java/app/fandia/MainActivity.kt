@@ -77,10 +77,8 @@ private fun FandiaApp() {
     val nav = rememberNavController()
     val current = nav.currentBackStackEntryAsState().value?.destination?.route
     fun goTab(tab: Tab) {
-        if (current?.startsWith(tab.route) == true) {
-            nav.popBackStack(tab.route, inclusive = false)
-            return
-        }
+        // A detail opened from another tab (e.g. a song from Learn) has no list of its own below it: fall through and navigate.
+        if (current?.startsWith(tab.route) == true && nav.popBackStack(tab.route, inclusive = false)) return
         nav.navigate(tab.route) {
             popUpTo(nav.graph.findStartDestination().id) { saveState = true }
             launchSingleTop = true
