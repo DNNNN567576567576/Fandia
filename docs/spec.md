@@ -19,7 +19,7 @@ Principles:
 | Strings | 3, numbered as the player holds the instrument: 1 = bottom, 2 = middle, 3 = top. Diagrams draw them the same way (string 3 on top). |
 | Default tuning | string 1 = E, string 2 = C#, string 3 = A (an A major triad) |
 | Reference | A = 440 Hz (A4) |
-| Pitches | string 1 (bottom) E3 165 Hz · string 2 (middle) C#4 277 Hz · string 3 (top) A3 220 Hz, so the open strings voice A major as E3–A3–C#4. Measured on the user's panduri on 2026-11-18 (bottom 169 Hz, middle 273 Hz; the top string was over-tightened at F4). Sources give note names only, no octaves. |
+| Pitches | string 1 (bottom) E4 330 Hz · string 2 (middle) C#4 277 Hz · string 3 (top) A3 220 Hz. Checked on the user's panduri on 2026-11-18: middle read C#4; the bottom string at E3 was slack and sounded bad; the top string at F4 was near its limit. Equal-gauge strings keep the three within a fifth. Sources give note names only, no octaves. |
 | Sources | "Classic three-string, from below E–C#–A" ([hangebi.ge](https://www.hangebi.ge/geo/panduri.html), [dzeglebi.ge](https://www.dzeglebi.ge/statiebi/xelovneba/fanduri.html)); folk tuning G–A–C ([polyphony.ge](https://polyphony.ge/en/georgia/georgian-traditional-music/musical-instruments/)). Chromatic frets date from K. Vashakidze, 1934. Three equal nylon strings: ლარი, ძალი, ალკა. Tune by ear with the 12th-fret octave. |
 | Frets | ~16, chromatic (1 fret = 1 semitone); diagrams show frets 0–7 |
 

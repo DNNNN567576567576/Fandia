@@ -3,9 +3,9 @@ package app.fandia.audio
 import kotlin.math.pow
 
 object Instrument {
-    // Strings 1..3 = bottom, middle, top as the panduri is held. Octaves measured on the user's instrument
-    // (2026-11-18: bottom 169 Hz, middle 273 Hz), so the open chord is A major voiced E3–C#4–A3.
-    val tuning = intArrayOf(52, 61, 57) // E3, C#4, A3
+    // Strings 1..3 = bottom, middle, top as the panduri is held. Equal-gauge nylon strings sit close in pitch:
+    // the user's middle string reads C#4, a loose bottom string at E3 sounds bad, a top string at F4 is near its limit.
+    val tuning = intArrayOf(64, 61, 57) // E4, C#4, A3
 
     private val names = arrayOf("C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B")
 
