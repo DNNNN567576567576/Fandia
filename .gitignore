@@ -5,3 +5,8 @@ local.properties
 *.iml
 .kotlin/
 *.apk
+
+# Signing keys: never commit
+*.jks
+*.keystore
+keystore.properties
