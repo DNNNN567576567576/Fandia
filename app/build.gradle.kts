@@ -9,7 +9,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "app.fandia"
+        applicationId = "io.github.dnnnn567576567576.fandia"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
